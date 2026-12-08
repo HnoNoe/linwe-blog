@@ -3727,6 +3727,21 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
 .ie-footer,.page-footer,footer{word-spacing:.45em !important;line-height:1.9 !important}
 #about-modal{background:rgba(3,3,5,.90) !important}
 #about-modal .about-close{top:10px !important;right:14px !important}
+
+/* v5.3 remove ornament */
+#rail-badges,#rail-uptime{display:none !important}
+.profile{display:block !important}
+.profile-info{padding-left:0 !important}
+
+/* calendar */
+#cal-win .win-body{padding:8px 10px 10px}
+.cal-head{display:flex;justify-content:space-between;align-items:baseline;font:11px 'Space Mono',monospace;letter-spacing:.14em;color:var(--tx2);margin:0 0 6px}
+.cal-now{color:#d2738a;letter-spacing:.2em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;font:11px 'Space Mono',monospace}
+.cal-wd{color:var(--tx3);font-size:10px;letter-spacing:.1em;padding-bottom:3px}
+.cal-d{color:var(--tx3);padding:4px 0;border:1px solid transparent}
+.cal-d.has{color:#cfc2a8;border-color:rgba(210,115,138,.35)}
+.cal-d.today{color:#e2d3ab;background:#3a2029;border-color:#d2738a}
 </style>
 </head>
 <body>
@@ -3748,7 +3763,7 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
   <div class="ie-menubar">
     <span class="ie-menu">文件(F)</span><span class="ie-menu">编辑(E)</span><span class="ie-menu">查看(V)</span>
     <span class="ie-menu">收藏(A)</span><span class="ie-menu">工具(T)</span><span class="ie-menu">帮助(H)</span>
-    <span class="ie-menu-right"><span id="hero-date">1999-01-01</span>&nbsp;·&nbsp;read-only</span>
+    <span class="ie-menu-right"><span id="hero-date"></span></span>
   </div>
 
   <!-- 地址栏 -->
@@ -3781,7 +3796,6 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
       <li><a href="#" class="nav-link" data-page="music">音乐</a></li>
       <li><a href="#" class="nav-link" data-page="drive">网盘</a></li>
       <li><a href="#" class="nav-link" data-page="tools">工具</a></li>
-      <li><a href="#" class="nav-link" id="nav-about" title="关于本站">关于</a></li>
       <li><a href="https://github.com/HnoNoe" class="nav-link" target="_blank" rel="noopener noreferrer" title="我的 GitHub 主页">GitHub 主页 ↗</a></li>
       <li id="nav-admin-wrap" style="display:none"><a href="#" class="nav-link" data-page="admin">管理</a></li>
     </ul>
@@ -3802,14 +3816,6 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
 
   <div id="page-home" class="page active">
     <div class="home-wrap">
-
-      <!-- 跑马灯 -->
-      <div class="marquee" aria-label="站点公告">
-        <div class="marquee-track">
-          <span>此站自 1999 年起持续运行 <span class="mq-sep">/</span> 记录在此，不作声响 <span class="mq-sep">/</span> 纯手写 HTML <span class="mq-sep">/</span> 无追踪、无弹窗、无自动播放 <span class="mq-sep">/</span> 最后更新 2026-12-08</span>
-          <span>此站自 1999 年起持续运行 <span class="mq-sep">/</span> 记录在此，不作声响 <span class="mq-sep">/</span> 纯手写 HTML <span class="mq-sep">/</span> 无追踪、无弹窗、无自动播放 <span class="mq-sep">/</span> 最后更新 2026-12-08</span>
-        </div>
-      </div>
 
       <div class="home-cols">
         <!-- ───────── 左栏 2fr ───────── -->
@@ -3865,10 +3871,7 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
                   <svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="2" width="1" height="9" fill="#000"/><rect x="11" y="1" width="1" height="9" fill="#000"/><rect x="6" y="1" width="6" height="2" fill="#000"/><ellipse cx="5" cy="12" rx="2" ry="1.6" fill="#000080"/><ellipse cx="10" cy="11" rx="2" ry="1.6" fill="#000080"/></svg>
                   <span class="lbl">精选音乐</span>
                 </a>
-                <a href="#" class="desk-icon" onclick="deskGoDocs();return false;">
-                  <svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4H6L7 5H15V13H1Z" fill="#ffff00"/><path d="M1 4H6L7 5H15V13H1Z" fill="none" stroke="#000"/><rect x="1" y="6" width="14" height="1" fill="#c0a000"/><rect x="5" y="8" width="6" height="3" fill="#fff" stroke="#000"/></svg>
-                  <span class="lbl">我的文档</span>
-                </a>
+                
                 <a href="#" class="desk-icon nav-link" data-page="drive">
                   <svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="12" height="8" fill="#c0c0c0" stroke="#000"/><rect x="3" y="5" width="10" height="3" fill="#808080"/><rect x="4" y="10" width="2" height="1" fill="#000"/><rect x="8" y="10" width="2" height="1" fill="#000080"/><rect x="11" y="10" width="1" height="1" fill="#008000"/></svg>
                   <span class="lbl">我的网盘</span>
@@ -3877,10 +3880,7 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
                   <svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 2a3 3 0 0 0-3 3c0 .7.2 1.3.6 1.8L2 11.4V14h2.6l4.6-4.6c.5.4 1.1.6 1.8.6a3 3 0 0 0 3-3l-2 1-1.6-1.6z" fill="#808080" stroke="#000"/></svg>
                   <span class="lbl">我的工具</span>
                 </a>
-                <a href="#" class="desk-icon" onclick="deskGoAbout();return false;">
-                  <svg class="px" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="#e0c090" stroke="#000"/><path d="M2 15c0-3 3-5 6-5s6 2 6 5z" fill="#000080"/><rect x="5" y="3" width="1" height="1" fill="#000"/><rect x="10" y="3" width="1" height="1" fill="#000"/></svg>
-                  <span class="lbl">关于本站</span>
-                </a>
+                
               </div>
             </div>
           </div>
@@ -3938,36 +3938,16 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
         <!-- ───────── 右栏 1fr ───────── -->
         <div class="home-col">
 
-          <!-- 站长档案 -->
-          <div class="win" id="profile-win">
+          <!-- 日历 -->
+          <div class="win" id="cal-win">
             <div class="win-title">
-              <svg class="win-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="#fff" stroke="#000"/><rect x="5" y="3" width="6" height="5" fill="#e0c090"/><rect x="3" y="9" width="10" height="5" fill="#000080"/></svg>
-              <span class="win-name">[ 站长档案 ]</span>
+              <span class="win-name">[ 日历 ]</span>
               <span class="win-ctrl"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">×</span></span>
             </div>
             <div class="win-body">
-              <div class="profile">
-                <div class="profile-avatar">
-                  <svg viewBox="0 0 32 32" width="52" height="52" shape-rendering="crispEdges" aria-hidden="true">
-                    <rect width="32" height="32" fill="#0a0a0c"/>
-                    <rect x="6" y="4" width="20" height="24" fill="#2a2620"/>
-                    <rect x="10" y="11" width="3" height="2" fill="#c1b492"/>
-                    <rect x="19" y="11" width="3" height="2" fill="#c1b492"/>
-                    <rect x="12" y="20" width="8" height="1" fill="#d2738a"/>
-                    <rect x="4" y="1" width="24" height="2" fill="#17151a"/>
-                    <rect x="4" y="29" width="24" height="2" fill="#17151a"/>
-                  </svg>
-                </div>
-                <div class="profile-info">
-                  <div class="name">FAUSTUS</div>
-                  <div class="profile-line">写字、读论文，偶尔维护这台旧机器。</div>
-                  <div class="profile-links">
-                    <a class="profile-mail" href="https://github.com/HnoNoe" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a class="profile-mail" href="https://www.scopus.com/authid/detail.uri?authorId=60913484300" target="_blank" rel="noopener noreferrer">Scopus</a>
-                    <a class="profile-mail" href="mailto:hi@linwe.top" title="mail">✉ mail</a>
-                  </div>
-                </div>
-              </div>
+              <div class="cal-head"><span id="cal-title"></span><span class="cal-now">今天</span></div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
           </div>
 
           <!-- 访客统计 -->
@@ -3991,48 +3971,13 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
             </div>
           </div>
 
-          <!-- 友情链接 + 暗门 -->
-          <div class="win">
-            <div class="win-title">
-              <svg class="win-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="6" width="5" height="4" fill="#c0c0c0" stroke="#000"/><rect x="9" y="6" width="5" height="4" fill="#c0c0c0" stroke="#000"/><rect x="7" y="7" width="2" height="2" fill="#808080"/></svg>
-              <span class="win-name">[ 友情链接 ]</span>
-              <span class="win-ctrl"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">×</span></span>
-            </div>
-            <div class="win-body">
-              <div class="badges88">
-                <span class="badge88"><span class="big">LINWE</span><span>.TOP</span></span>
-                <span class="badge88 b2"><span class="big">800×600</span><span>16 BIT COLOR</span></span>
-                <span class="badge88 b3"><span class="big">CN BLOG</span><span>SINCE 1999</span></span>
-                <a class="badge88 b4 secret-badge" href="https://191.40.37.22.sslip.io/video/" target="_blank" rel="noopener noreferrer" aria-label="88x31">
-                  <svg width="12" height="12" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect width="12" height="12" fill="#ffff00"/><rect x="3" y="3" width="1" height="2" fill="#000"/><rect x="8" y="3" width="1" height="2" fill="#000"/><rect x="4" y="7" width="4" height="1" fill="#000"/><rect x="3" y="8" width="1" height="1" fill="#000"/><rect x="8" y="8" width="1" height="1" fill="#000"/></svg>
-                  <span>SMILE</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 运行天数 -->
-          <div class="win">
-            <div class="win-title">
-              <svg class="win-ico" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="#fff" stroke="#000"/><rect x="2" y="2" width="12" height="3" fill="#000080"/><rect x="4" y="7" width="2" height="2" fill="#800000"/><rect x="7" y="7" width="2" height="2" fill="#808080"/><rect x="10" y="7" width="2" height="2" fill="#808080"/></svg>
-              <span class="win-name">[ 本站已运行 ]</span>
-              <span class="win-ctrl"><span class="win-btn">_</span><span class="win-btn">□</span><span class="win-btn">×</span></span>
-            </div>
-            <div class="win-body">
-              <div class="uptime">
-                <b id="uptime-days">0</b> 天
-                <small>自 1999-01-01 起算 · 未断更</small>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
 
       <!-- 页脚 -->
       <div class="site-footer">
-        © 1999–2026 FAUSTUS<span class="sep">·</span>handwritten HTML<span class="sep">·</span>best viewed in 800×600
-        <div class="tiny">此页由记事本手写 · 最后更新 2026-12-08 · 不收集任何访问数据</div>
+        FAUSTUS
+        <div class="tiny">最后更新 2026-12-08</div>
       </div>
 
     </div>
@@ -4232,14 +4177,14 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
   <!-- 状态栏 -->
   <div class="ie-statusbar">
     <span class="sb-cell" style="width:64px;justify-content:center" id="status-main">完成</span>
-    <span class="sb-cell sb-grow" id="status-msg">You are visible.</span>
+    <span class="sb-cell sb-grow" id="status-msg">就绪</span>
     <span class="sb-cell" id="status-counter">访客 <b class="sb-version" id="sb-visits">000000</b></span>
     <span class="sb-cell">版本 <b class="sb-version" id="app-version-code">--</b>
       <button type="button" class="btn-copy-version" id="btn-copy-version" onclick="copyVersion()" title="复制版本号">复制</button></span>
     <span class="sb-cell sb-region"><svg class="lock-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
       <rect x="3" y="1" width="6" height="4" fill="#808080"/><rect x="4" y="2" width="4" height="3" fill="#c0c0c0"/>
       <rect x="2" y="5" width="8" height="6" fill="#ffff00"/><rect x="4" y="7" width="4" height="2" fill="#000000"/>
-    </svg>read-only</span>
+    </svg></span>
     <span class="sb-cell sb-clock" id="status-clock"><span id="hero-time">--:--</span></span>
   </div>
 </div>
@@ -6575,14 +6520,6 @@ function deskGoAbout() {
   if (sb) sb.textContent = digits;
 })();
 
-// 本站已运行天数
-(function initUptime() {
-  var start = new Date(1999, 0, 1);
-  var days = Math.max(1, Math.floor((Date.now() - start.getTime()) / 86400000));
-  var el = document.getElementById('uptime-days');
-  if (el) el.textContent = String(days);
-})();
-
 // 暗门：键盘依次输入 p l a y（1.2s 内，非输入焦点）+ 页脚最右 88×31 徽章
 // secret: 放映室
 function initSecretEntrance() {
@@ -6642,32 +6579,38 @@ function stopPlayback() {
 
 </script>
 
-<div id="about-modal" aria-hidden="true">
-  <div class="about-card" style="position:relative">
-    <button class="about-close" id="about-close">[ 关闭 ]</button>
-    <div class="about-kicker">about / 关于</div>
-    <h2>FAUSTUS</h2>
-    <div class="about-rule"></div>
-    <p>写字，读论文。这台机器从 1999 年起一直在跑，手写 HTML，不做追踪，不弹窗。</p>
-    <p>站上放我的文字、音乐和工具。网盘只对认识的人开放，注册需要邀请码。</p>
-    <div class="about-links">
-      <a href="https://github.com/HnoNoe" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://www.scopus.com/authid/detail.uri?authorId=60913484300" target="_blank" rel="noopener">Scopus ↗</a>
-      <a href="mailto:3292957175@qq.com">mail ↗</a>
-    </div>
-  </div>
-</div>
+
 <script>
 (function(){
-  var m = document.getElementById('about-modal');
-  if (m) document.body.appendChild(m);
-  function close(){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); }
-  var b = document.getElementById('nav-about');
-  if (b) b.addEventListener('click', function(e){ e.preventDefault(); m.classList.add('on'); m.setAttribute('aria-hidden','false'); });
-  var c = document.getElementById('about-close');
-  if (c) c.addEventListener('click', close);
-  m.addEventListener('click', function(e){ if (e.target === m) close(); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  function pad(n){return n<10?'0'+n:''+n}
+  function render(){
+    var grid=document.getElementById('cal-grid'); if(!grid) return;
+    var now=new Date(), y=now.getFullYear(), m=now.getMonth();
+    var title=document.getElementById('cal-title');
+    if(title) title.textContent=y+'.'+pad(m+1);
+    var marked={};
+    var list=document.getElementById('diary-list');
+    if(list){
+      list.querySelectorAll('.diary-date').forEach(function(el){
+        var t=(el.textContent||'').trim().slice(0,10);
+        if(/^\d{4}-\d{2}-\d{2}$/.test(t)) marked[t]=1;
+      });
+    }
+    var first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
+    var wd=['日','一','二','三','四','五','六'], html='';
+    wd.forEach(function(w){html+='<span class="cal-wd">'+w+'</span>'});
+    for(var k=0;k<first;k++) html+='<span></span>';
+    for(var d=1;d<=days;d++){
+      var key=y+'-'+pad(m+1)+'-'+pad(d), cls='cal-d';
+      if(marked[key]) cls+=' has';
+      if(d===now.getDate()) cls+=' today';
+      html+='<span class="'+cls+'">'+d+'</span>';
+    }
+    grid.innerHTML=html;
+  }
+  render();
+  var list=document.getElementById('diary-list');
+  if(list) new MutationObserver(render).observe(list,{childList:true,subtree:true});
 })();
 </script>
 </body>
