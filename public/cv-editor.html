@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简历编辑</title>
+  <style>
+    body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 16px; background: #f7f5f1; color: #111; font-size: 14px; }
+    h3 { margin: 18px 0 8px; font-size: 14px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+    label { display: block; margin: 8px 0 3px; font-size: 12px; color: #555; }
+    input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 6px 8px; border: 1px solid #ccc; }
+    textarea { min-height: 64px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .item { border: 1px solid #ddd; background: #fff; padding: 8px; margin-bottom: 8px; }
+    .item-bar { display: flex; justify-content: space-between; font-size: 12px; color: #555; margin-bottom: 4px; }
+    .tiny { font-size: 12px; padding: 4px 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+    .msg { margin: 8px 0; font-size: 13px; color: #2c4a3d; }
+    .err { color: #a33; }
+  </style>
+</head>
+<body>
+  <p id="msg" class="msg">加载中…</p>
+  <div id="form"></div>
+  <p>
+    <button type="button" class="tiny" id="btn-save">保存到线上简历</button>
+  </p>
+  <script>
+    let data = {};
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function field(label, key) {
+      return `<label>${label}</label><input data-key="${key}" value="${esc(data[key])}" />`;
+    }
+    function listEditor(title, path, fields) {
+      const arr = data[path] || [];
+      return `<h3>${title}</h3>` + arr.map((item, i) => `
+        <div class="item">
+          <div class="item-bar"><span>#${i + 1}</span>
+            <button type="button" class="tiny" data-del="${path}" data-i="${i}">删</button>
+          </div>
+          ${fields.map((f) => `<label>${f.label}</label><${f.area ? "textarea" : "input"} data-path="${path}" data-i="${i}" data-f="${f.key}">${f.area ? esc(item[f.key]) : ""}</${f.area ? "textarea" : "input"}>`).join("")}
+        </div>`).join("") +
+        `<button type="button" class="tiny" data-add="${path}">加一条</button>`;
+    }
+    function bindForm() {
+      const ed = document.getElementById("form");
+      ed.innerHTML = `
+        <h3>照片</h3>
+        <input type="file" id="photo-file" accept="image/*" />
+        ${field("姓名", "name")}
+        ${field("英文名", "nameEn")}
+        ${field("一行列属（中）", "affiliation")}
+        ${field("一行列属（英）", "affiliationEn")}
+        <div class="row"><div>${field("电话", "phone")}</div><div>${field("籍贯（中）", "origin")}</div></div>
+        ${field("邮箱", "email")}
+        ${field("工作邮箱", "workEmail")}
+        ${field("籍贯（英）", "originEn")}
+        <h3>教育</h3>
+        ${field("学校（中）", "school")}
+        ${field("学校（英）", "schoolEn")}
+        <div class="row"><div>${field("年级（中）", "year")}</div><div>${field("年级（英）", "yearEn")}</div></div>
+        <div class="row"><div>${field("学分绩点", "gpa")}</div><div>${field("年级排名", "rank")}</div></div>
+        ${listEditor("研究方向", "interests", [{ key: "zh", label: "中文" }, { key: "en", label: "英文" }])}
+        ${listEditor("论文", "papers", [
+          { key: "zh", label: "工作内容（中）", area: true }, { key: "en", label: "工作内容（英）", area: true },
+          { key: "role", label: "作者位次（中）" }, { key: "roleEn", label: "作者位次（英）" },
+          { key: "status", label: "状态（中）" }, { key: "statusEn", label: "状态（英）" }
+        ])}
+        <h3>项目</h3>
+        ${field("名称（中）", "projectName")}
+        ${field("名称（英）", "projectNameEn")}
+        ${field("职务（中）", "projectRole")}
+        ${field("职务（英）", "projectRoleEn")}
+        ${listEditor("项目条目", "projectItems", [{ key: "zh", label: "中文" }, { key: "en", label: "英文" }])}
+        <h3>竞赛</h3>
+        ${field("名称（中）", "contestName")}
+        ${field("名称（英）", "contestNameEn")}
+        ${field("奖项（中）", "contestAward")}
+        ${field("奖项（英）", "contestAwardEn")}
+        ${field("说明（中）", "contestNote")}
+        ${field("说明（英）", "contestNoteEn")}
+        ${listEditor("技能", "skills", [
+          { key: "zh", label: "类别（中）" }, { key: "en", label: "类别（英）" },
+          { key: "text", label: "内容（中）" }, { key: "textEn", label: "内容（英）" }
+        ])}
+        ${listEditor("语言", "langs", [{ key: "zh", label: "中文" }, { key: "en", label: "英文" }])}
+      `;
+      ed.querySelectorAll("input[data-key]").forEach((el) => {
+        el.addEventListener("input", () => { data[el.dataset.key] = el.value; });
+      });
+      ed.querySelectorAll("[data-path]").forEach((el) => {
+        if (el.tagName === "INPUT") el.value = (data[el.dataset.path][el.dataset.i] || {})[el.dataset.f] || "";
+        el.addEventListener("input", () => {
+          data[el.dataset.path][el.dataset.i][el.dataset.f] = el.value;
+        });
+      });
+      ed.querySelectorAll("[data-del]").forEach((el) => {
+        el.addEventListener("click", () => {
+          data[el.dataset.del].splice(+el.dataset.i, 1);
+          bindForm();
+        });
+      });
+      ed.querySelectorAll("[data-add]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const k = el.dataset.add;
+          const blank = k === "papers"
+            ? { zh: "", en: "", role: "", roleEn: "", status: "", statusEn: "" }
+            : k === "skills" ? { zh: "", en: "", text: "", textEn: "" } : { zh: "", en: "" };
+          data[k] = data[k] || [];
+          data[k].push(blank);
+          bindForm();
+        });
+      });
+      ed.querySelector("#photo-file").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const fd = new FormData();
+        fd.append("photo", file);
+        const r = await fetch("/api/admin/cv/photo", { method: "POST", body: fd, credentials: "same-origin" });
+        const j = await r.json();
+        setMsg(r.ok ? "照片已更新" : (j.error || "照片上传失败"), !r.ok);
+      });
+    }
+    function setMsg(t, err) {
+      const el = document.getElementById("msg");
+      el.textContent = t;
+      el.className = "msg" + (err ? " err" : "");
+    }
+    document.getElementById("btn-save").onclick = async () => {
+      const r = await fetch("/api/admin/cv", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(data)
+      });
+      const j = await r.json();
+      if (!r.ok) { setMsg(j.error || "保存失败", true); return; }
+      if (j.photo) data.photo = j.photo;
+      setMsg("已保存，打开 https://linwe.top/cv/ 刷新即可看到");
+    };
+    fetch("/api/admin/cv", { credentials: "same-origin" })
+      .then(async (r) => {
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "无法进入");
+        data = j;
+        setMsg("已进入编辑");
+        bindForm();
+      })
+      .catch((e) => setMsg(e.message || "请先在管理后台输入密码", true));
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+data/
+uploads/music/*.mp3
+uploads/music/*.flac
+uploads/music/*.wav
+uploads/music/*.ogg
+uploads/music/*.m4a
+uploads/music/*.aac
+uploads/music/covers/
+uploads/pdfs/
+*.log
