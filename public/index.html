@@ -3644,6 +3644,84 @@ body,body *{letter-spacing:1px !important;}
 /* 阅读页页眉页脚定位 */
 .reader-head,#reader-head{font:10px/1 var(--mono);letter-spacing:2.5px;color:var(--tx2);border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:22px;text-transform:uppercase;}
 .reader-foot{font:10px/1.8 var(--mono);letter-spacing:2px;color:var(--tx2);border-top:1px solid var(--line-soft);padding-top:12px;margin-top:40px;display:flex;justify-content:space-between;}
+
+/* ==== v5.2 wired cleanup (no w95 candy) ==== */
+.page{background:transparent !important}
+.desk-icon{background:#0a0a0c !important}
+.ie-toolbar .tb-btn,.ie-toolbar .nav-links .nav-link,.ie-toolbar .user-box .badge,
+#btn-auth,#btn-logout,#user-badge,.badge{
+  background:transparent !important;color:#b9a98f !important;
+  border:1px solid rgba(210,115,138,.22) !important;box-shadow:none !important;border-radius:0 !important;
+  font:10px/1 'Courier New',monospace !important;letter-spacing:.14em !important;padding:0 7px !important;
+  text-shadow:none !important;filter:none !important;height:20px !important;display:inline-flex;align-items:center;justify-content:center}
+.ie-toolbar .tb-btn:hover,.ie-toolbar .nav-links .nav-link:hover,#btn-auth:hover,#btn-logout:hover{
+  background:rgba(210,115,138,.10) !important;color:#e2d3ab !important}
+.ie-toolbar .nav-links .nav-link.active,.ie-toolbar .tb-btn.active{
+  background:rgba(210,115,138,.14) !important;color:#e2d3ab !important;
+  border-color:rgba(210,115,138,.5) !important;box-shadow:none !important;font-weight:400 !important;padding-top:0 !important}
+.ie-menubar,.ie-statusbar,.sb-cell{background:transparent !important}
+.ie-statusbar{border-top:1px solid rgba(210,115,138,.18) !important}
+.sb-cell{border:0 !important;color:#8a7d6f !important;font-size:10px !important;letter-spacing:.06em}
+.admin-section-title{background:none !important;color:#9c8e78 !important;border:0 !important;
+  border-bottom:1px solid rgba(210,115,138,.22) !important;height:auto !important;
+  font:11px/2 'Times New Roman',serif !important;letter-spacing:.2em !important;padding:0 0 4px !important;box-shadow:none !important}
+.tool-add-btn{background:transparent !important;border:1px dashed rgba(210,115,138,.25) !important;color:#8a7d6f !important;box-shadow:none !important}
+.tool-add-btn:hover{background:rgba(210,115,138,.08) !important;border-color:#d2738a !important;color:#c1b492 !important}
+.player-artist,.player-album{color:#8a7d6f !important}
+.admin-table th,.admin-table td{border-color:rgba(210,115,138,.16) !important}
+/* reading column: journal body */
+.diary-item-body{max-width:640px !important;margin:22px auto 26px !important;padding:0 18px !important;
+  font:16px/1.9 'Times New Roman',var(--serif) !important;letter-spacing:.05em !important;
+  background:transparent !important;color:#c9bb9d !important;text-align:left !important}
+.diary-item-body p{margin:0 0 1.1em !important;text-align:justify !important;text-justify:inter-ideograph}
+.diary-item.expanded{border-color:rgba(210,115,138,.4) !important}
+/* about modal */
+#about-modal{position:fixed;inset:0;z-index:9998;display:none;background:rgba(4,4,6,.82);
+  backdrop-filter:blur(2px);padding:6vh 20px;overflow:auto}
+#about-modal.on{display:block}
+#about-modal .about-card{max-width:640px;margin:0 auto;background:#0b0b0d;border:1px solid rgba(210,115,138,.28);padding:52px 56px 44px}
+#about-modal .about-kicker{font:10px/1.6 'Courier New',monospace;letter-spacing:.34em;color:#d2738a;text-transform:uppercase}
+#about-modal h2{font:400 26px/1.5 'Times New Roman',serif;letter-spacing:.16em;color:#e2d3ab;margin:18px 0 6px}
+#about-modal .about-rule{height:1px;background:rgba(210,115,138,.28);margin:22px 0}
+#about-modal p{font:15px/1.9 'Times New Roman',var(--serif);color:#b9a98f;letter-spacing:.04em;margin:0 0 1em}
+#about-modal .about-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+#about-modal .about-links a{font:11px/1 'Courier New',monospace;letter-spacing:.18em;color:#c9bb9d;text-decoration:none;border-bottom:1px solid rgba(210,115,138,.3);padding-bottom:3px}
+#about-modal .about-links a:hover{color:#e2d3ab;border-color:#d2738a}
+#about-modal .about-close{position:absolute;right:0;top:-2px;font:10px/1 'Courier New',monospace;letter-spacing:.2em;color:#8a7d6f;background:none;border:0;cursor:pointer}
+@media(max-width:640px){#about-modal .about-card{padding:34px 24px 30px}#about-modal h2{font-size:21px}}
+/* mobile drive: two-column stack */
+@media(max-width:640px){
+  .drive-file-header{display:none !important}
+  .drive-file-row{display:grid !important;grid-template-columns:1fr auto !important;gap:6px 10px !important;padding:12px 10px !important}
+  .drive-file-row .name{grid-column:1/-1 !important}
+  .drive-file-row .meta,.drive-file-row .size,.drive-file-row .time{display:block !important;font-size:10px !important;grid-column:auto !important}
+  .drive-actions-cell,.drive-file-row .actions{grid-column:1/-1 !important;justify-content:flex-end !important;display:flex !important;flex-wrap:wrap !important}
+}
+
+
+/* v5.2b */
+.ie-toolbar .tb-btn .px,.ie-toolbar .tb-btn img{filter:grayscale(1) sepia(.45) saturate(.5) brightness(1.6) opacity(.75)}
+.drive-file-row.drive-file-header,#drive-list .drive-file-header,.drive-file-header{display:none !important}
+
+/* v5.2c buttons: hairline, no 3d */
+.btn,.btn-primary,.btn-ghost,.btn-download,.drive-actions-cell button,.form-submit,
+#btn-submit,.tool-form button,.admin-form button,.page .btn{
+  background:transparent !important;color:#c9bb9d !important;
+  border:1px solid rgba(210,115,138,.25) !important;box-shadow:none !important;border-radius:0 !important;
+  font:10px/1 'Courier New',monospace !important;letter-spacing:.14em !important;filter:none !important;
+  text-shadow:none !important;padding:5px 10px !important;min-height:0 !important}
+.btn:hover,.btn-primary:hover,.btn-download:hover,.drive-actions-cell button:hover,
+#btn-submit:hover,.page .btn:hover{background:rgba(210,115,138,.12) !important;color:#e2d3ab !important;border-color:rgba(210,115,138,.55) !important}
+.btn:active,.drive-actions-cell button:active{transform:none !important;box-shadow:none !important}
+.btn-primary{color:#e2d3ab !important;border-color:rgba(210,115,138,.55) !important}
+
+/* v5.2d */
+button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appearance:none !important}
+.diary-item-body{border:0 !important;box-shadow:none !important}
+@media(min-width:641px){.drive-file-row{grid-template-columns:minmax(0,1fr) 64px 110px 44px 56px 190px !important}}
+
+/* v5.2e */
+.page-title::before,.page-title::after{content:none !important}
 </style>
 </head>
 <body>
@@ -3698,7 +3776,7 @@ body,body *{letter-spacing:1px !important;}
       <li><a href="#" class="nav-link" data-page="music">音乐</a></li>
       <li><a href="#" class="nav-link" data-page="drive">网盘</a></li>
       <li><a href="#" class="nav-link" data-page="tools">工具</a></li>
-      <li><a href="/cv/" class="nav-link" title="个人简历">关于</a></li>
+      <li><a href="#" class="nav-link" id="nav-about" title="关于本站">关于</a></li>
       <li><a href="https://github.com/HnoNoe" class="nav-link" target="_blank" rel="noopener noreferrer" title="我的 GitHub 主页">GitHub 主页 ↗</a></li>
       <li id="nav-admin-wrap" style="display:none"><a href="#" class="nav-link" data-page="admin">管理</a></li>
     </ul>
@@ -6557,6 +6635,35 @@ function stopPlayback() {
   } catch (e) {}
 }
 
+</script>
+
+<div id="about-modal" aria-hidden="true">
+  <div class="about-card" style="position:relative">
+    <button class="about-close" id="about-close">[ 关闭 ]</button>
+    <div class="about-kicker">about / 关于</div>
+    <h2>FAUSTUS</h2>
+    <div class="about-rule"></div>
+    <p>写字，读论文。这台机器从 1999 年起一直在跑，手写 HTML，不做追踪，不弹窗。</p>
+    <p>站上放我的文字、音乐和工具。网盘只对认识的人开放，注册需要邀请码。</p>
+    <div class="about-links">
+      <a href="https://github.com/HnoNoe" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=60913484300" target="_blank" rel="noopener">Scopus ↗</a>
+      <a href="mailto:3292957175@qq.com">mail ↗</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var m = document.getElementById('about-modal');
+  if (m) document.body.appendChild(m);
+  function close(){ m.classList.remove('on'); m.setAttribute('aria-hidden','true'); }
+  var b = document.getElementById('nav-about');
+  if (b) b.addEventListener('click', function(e){ e.preventDefault(); m.classList.add('on'); m.setAttribute('aria-hidden','false'); });
+  var c = document.getElementById('about-close');
+  if (c) c.addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
 </script>
 </body>
 </html>
