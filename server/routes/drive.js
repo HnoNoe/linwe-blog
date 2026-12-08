@@ -346,8 +346,19 @@ router.get('/files/:id/preview', requireAuth, handle((req, res) => {
   if (!fs.existsSync(fullPath)) throw U.httpError(404, '文件已丢失');
 
   const mime = U.mimeOf(file);
+  const rawMime = String(mime).split(';')[0].trim().toLowerCase();
+  // HTML/SVG/XML 直接 inline 预览 = 同源存储型 XSS，一律降级为纯文本
+  const DANGEROUS = new Set(['text/html', 'application/xhtml+xml', 'image/svg+xml', 'text/xml', 'application/xml']);
+  const isDangerous = DANGEROUS.has(rawMime);
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Security-Policy', "sandbox; default-src 'none'");
   res.setHeader('Content-Disposition', contentDisposition('inline', file.original_name));
+
+  if (isDangerous) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.send(fs.readFileSync(fullPath));
+    return;
+  }
 
   if (U.isTextMime(mime, file.original_name)) {
     const stat = fs.statSync(fullPath);
@@ -360,7 +371,7 @@ router.get('/files/:id/preview', requireAuth, handle((req, res) => {
     return;
   }
 
-  if (mime.startsWith('image/') || mime === 'application/pdf') {
+  if ((rawMime.startsWith('image/') || rawMime === 'application/pdf') && !isDangerous) {
     res.setHeader('Content-Type', mime);
     res.sendFile(fullPath, (err) => {
       if (err && !res.headersSent) res.status(err.statusCode || 500).json({ error: '预览失败' });

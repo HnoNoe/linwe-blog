@@ -56,7 +56,17 @@ router.post('/register', async (req, res) => {
     }
 
     const baseUrl = `${req.protocol}://${req.get('host')}`;
-    await sendVerificationEmail(email, verifyToken, baseUrl);
+    try {
+      await sendVerificationEmail(email, verifyToken, baseUrl);
+    } catch (mailErr) {
+      // 邮件发不出去就不要留半截账号：回滚用户与邀请码，明确返回 503
+      console.error('Register mail failed:', mailErr && mailErr.message);
+      db.prepare('DELETE FROM users WHERE id = ?').run(result.lastInsertRowid);
+      if (invite) {
+        db.prepare('UPDATE invite_codes SET used = 0, used_by = NULL WHERE id = ?').run(invite.id);
+      }
+      return res.status(503).json({ error: '邮件服务暂时不可用，注册未完成，请稍后再试' });
+    }
 
     res.json({ message: '注册成功！请查收验证邮件完成激活。' });
   } catch (err) {

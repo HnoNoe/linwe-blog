@@ -17,3 +17,6 @@ deploy/last-deploy.log
 # 历史备份文件与临时文件
 public/*.bak*
 *.tmp
+
+# runtime uploads (production data, not tracked)
+uploads/
