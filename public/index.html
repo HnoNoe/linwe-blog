@@ -3840,6 +3840,161 @@ body { --tx: #ece3d2; --tx2: #bdb19c; --tx3: #938877; font-size: 15px; }
   .desk-icons, .desk-grid { grid-template-columns: repeat(6, 1fr) !important; gap: 6px !important; }
   .desk-icons .desk-icon, .desk-grid .desk-icon { width: auto !important; height: 96px !important; min-width: 0 !important; }
 }
+
+/* ── v7 PDF 阅读层：桌面上的一张纸 ── */
+#pdf-viewer-modal.modal-overlay{display:none !important;}
+#pdf-viewer-modal.modal-overlay.open{display:flex !important;}
+#pdf-viewer-modal.modal-overlay{
+  background:rgba(4,4,7,.94) !important;
+  padding:0 !important; align-items:center; justify-content:center;
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+}
+#pdf-viewer-modal .reader-shell{
+  width:min(1080px,96vw); height:90vh; display:flex; flex-direction:column;
+  gap:14px;
+}
+#pdf-viewer-modal .reader-head{
+  display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+  border-bottom:1px solid rgba(210,115,138,.28); padding-bottom:12px;
+}
+#pdf-viewer-modal .reader-locator{
+  display:block; font-size:10px; letter-spacing:3px; color:#6f6653; margin-bottom:6px;
+}
+#pdf-viewer-modal .reader-title{
+  font-family:var(--serif); font-size:19px; line-height:1.4; color:#d8caa6;
+  letter-spacing:1px; font-weight:400;
+}
+#pdf-viewer-modal .reader-actions{display:flex; gap:18px; flex-shrink:0; padding-bottom:2px}
+#pdf-viewer-modal .reader-link{
+  appearance:none; background:none; border:0; padding:0; cursor:pointer;
+  font-family:var(--sans); font-size:11px; letter-spacing:2px; color:#8a8068;
+  text-decoration:none; border-bottom:1px solid transparent; transition:color .18s, border-color .18s;
+}
+#pdf-viewer-modal .reader-link:hover{color:#d2738a; border-color:#d2738a}
+#pdf-viewer-modal .reader-paper{
+  flex:1; min-height:0; background:#f4f1e8;
+  border:1px solid rgba(210,115,138,.18);
+  box-shadow:0 30px 90px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+#pdf-viewer-modal .pdf-iframe{
+  display:block; width:100%; height:100%; border:0 !important; background:#f4f1e8 !important;
+}
+@media (max-width:760px){
+  #pdf-viewer-modal .reader-shell{width:100vw; height:100vh; gap:10px; padding:14px 12px 10px}
+  #pdf-viewer-modal .reader-title{font-size:15px}
+  #pdf-viewer-modal .reader-actions{gap:14px}
+}
+
+/* ── v8 卷轴排版：中间一列，两边留白 ── */
+#main-content{max-width:none !important;padding:0 24px}
+.page{padding:64px 0 56px !important}
+.home-wrap{max-width:none !important}
+.home-cols{display:block !important;gap:0 !important}
+.home-col{max-width:720px !important;margin:0 auto !important;min-width:0}
+.home-col + .home-col{
+  display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:32px !important;margin-top:8px !important;align-items:start;
+}
+.home-col .win{
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  margin:0 0 40px !important;padding:0 !important;
+}
+.home-col .win-title{
+  background:transparent !important;border:0 !important;
+  border-bottom:1px solid rgba(210,115,138,.25) !important;
+  padding:0 0 10px !important;margin:0 0 16px !important;
+  display:flex;align-items:center;gap:8px;
+}
+.home-col .win-name{font-size:11px !important;letter-spacing:4px !important;color:#8a8068 !important}
+.home-col .win-ctrl{display:none !important}
+.home-col .win-body{padding:0 !important;background:transparent !important;border:0 !important}
+.home-col + .home-col .win{margin-bottom:0 !important}
+.home-col + .home-col .win-title{margin-bottom:12px !important}
+.home-col + .home-col .win-body{padding:0 !important}
+.site-footer{max-width:720px;margin:8px auto 0 !important;border-top:1px solid rgba(210,115,138,.18);padding-top:28px}
+.ann-row .new-badge{margin-left:8px}
+.desk-icons{padding:4px 0 0 !important;background:transparent !important}
+@media (max-width:760px){
+  #main-content{padding:0 16px}
+  .page{padding:44px 0 40px !important}
+  .home-col + .home-col{grid-template-columns:1fr !important;gap:28px !important}
+  .home-col .win{margin-bottom:32px !important}
+}
+
+/* ── v8b 卷轴细节：去掉大色块与行框 ── */
+#app, .main-content, .page, .home-wrap{background:transparent !important; border:0 !important; box-shadow:none !important}
+.main-content{padding:0 !important}
+.home-col .diary-item, .home-col .guestbook-item{
+  background:transparent !important; border:0 !important;
+  border-bottom:1px solid rgba(210,115,138,.14) !important;
+  border-radius:0 !important;
+}
+.home-col .diary-item:hover{background:rgba(210,115,138,.04) !important}
+.home-col .diary-item-header{padding:10px 2px !important}
+.home-col .diary-item-body{padding:2px 2px 26px !important; border-top:0 !important; max-width:640px}
+.home-col .guestbook-item{padding:10px 2px !important}
+.home-col .guestbook-table{border:0 !important}
+
+/* ── v9 按参考站规格：窄卷轴 + 衬线正文 + 无框分区 ── */
+.home-col{max-width:640px !important}
+.home-col + .home-col{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:28px !important}
+.page{padding:72px 0 64px !important}
+.home-col .win{margin:0 0 52px !important}
+.home-col .win-title{border-bottom:1px solid rgba(210,115,138,.18) !important;padding-bottom:9px !important;margin-bottom:20px !important}
+.home-col .win-name{font-size:10px !important;letter-spacing:5px !important;color:#8f8570 !important;font-family:var(--sans) !important}
+/* 图标：去掉方块，只留图形与标签 */
+.home-col .desk-icons{gap:4px !important}
+.home-col .desk-icon{
+  background:transparent !important;border:0 !important;box-shadow:none !important;
+  padding:14px 6px !important;opacity:.72;transition:opacity .2s, transform .2s;
+}
+.home-col .desk-icon:hover, .home-col .desk-icon.active{background:transparent !important;opacity:1;transform:translateY(-2px)}
+.home-col .desk-icon .lbl{font-size:10.5px !important;letter-spacing:2px !important;color:#8a8068}
+.home-col .desk-icon svg{width:22px !important;height:22px !important}
+/* 公告与正文 */
+.home-col .ann-row{font-family:var(--serif) !important;font-size:16.5px !important;line-height:1.9 !important;color:#c9bd9e !important}
+.home-col .ann-row .new-badge{display:none !important}
+/* 日记行 */
+.home-col .diary-item-header{padding:13px 2px !important}
+.home-col .diary-item-date, .home-col .diary-date{font-size:12px !important;letter-spacing:2px !important;color:#9a9078 !important}
+.home-col .diary-item-body{font-family:var(--serif) !important;font-size:17px !important;line-height:1.95 !important;color:#cfc3a4 !important;letter-spacing:.5px !important}
+/* 留言 */
+.home-col .guestbook-item, .home-col .guestbook-item-user{font-size:13px !important;letter-spacing:1px !important}
+/* 计数器：大字，无框 */
+.home-col .counter{display:flex !important;gap:0 !important}
+.home-col .counter .cnt-digit{
+  background:none !important;border:0 !important;box-shadow:none !important;
+  padding:0 3px !important;font-family:var(--serif) !important;
+  font-size:40px !important;line-height:1.1 !important;color:#d2738a !important;
+}
+.home-col .counter-meta{font-size:11.5px !important;letter-spacing:1.5px !important;color:#6f6653 !important;margin-top:10px !important}
+/* 日历：紧凑居中 */
+.home-col + .home-col .cal-grid{max-width:320px}
+.home-col .cal-head{font-size:11px !important;letter-spacing:3px !important;color:#8f8570 !important}
+.home-col .cal-d{font-size:11px !important}
+/* 页脚 */
+.site-footer{max-width:640px !important;border-top:1px solid rgba(210,115,138,.15) !important;padding-top:32px !important}
+.site-footer .tiny{letter-spacing:2px !important}
+
+.page.active{background:transparent !important}
+.home-cols .desk-icon.active{background:transparent !important; box-shadow:none !important}
+.home-cols .desk-icon:hover{background:transparent !important}
+
+#main-content .page.active, #main-content .page{background:transparent !important}
+#main-content .desk-icon.active, #main-content .desk-icon:hover{background:transparent !important; border:0 !important; color:#c9bd9e !important}
+
+#main-content .diary-item, #main-content .guestbook-item{
+  border:0 !important; border-bottom:1px solid rgba(210,115,138,.14) !important;
+  background:transparent !important; box-shadow:none !important;
+}
+#main-content .diary-item:hover, #main-content .guestbook-item:hover{background:rgba(210,115,138,.04) !important}
+#main-content .guestbook-table, #main-content .guestbook-table thead, #main-content .guestbook-table tbody,
+#main-content .guestbook-table tr, #main-content .guestbook-table td, #main-content .guestbook-table th{
+  border:0 !important; background:transparent !important;
+}
+#main-content .guestbook-table thead th{border-bottom:1px solid rgba(210,115,138,.14) !important}
+#main-content .diary-item-header .diary-chevron{opacity:.45}
 </style>
 </head>
 <body>
@@ -4447,12 +4602,20 @@ body { --tx: #ece3d2; --tx2: #bdb19c; --tx3: #938877; font-size: 15px; }
 
 <!-- PDF Viewer Modal -->
 <div class="modal-overlay pdf-viewer-modal" id="pdf-viewer-modal">
-  <div class="modal" style="max-width:92vw;width:92vw;height:90vh;padding:16px;display:flex;flex-direction:column;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-shrink:0">
-      <div><span class="reader-locator">linwe.top — 文字 — pdf</span><span style="font-size:15px;color:var(--text)" id="pdf-viewer-title"></span>
-      <button class="modal-close" style="position:static" onclick="closePdfViewer()">×</button>
+  <div class="reader-shell">
+    <div class="reader-head">
+      <div class="reader-meta">
+        <span class="reader-locator">linwe.top / 文字 / pdf</span>
+        <span class="reader-title" id="pdf-viewer-title"></span>
+      </div>
+      <div class="reader-actions">
+        <a class="reader-link" id="pdf-download" href="#" download>下载</a>
+        <button type="button" class="reader-link" onclick="closePdfViewer()">关闭 ✕</button>
+      </div>
     </div>
-    <iframe id="pdf-iframe" class="pdf-iframe" src=""></iframe>
+    <div class="reader-paper">
+      <iframe id="pdf-iframe" class="pdf-iframe" src="" title="PDF"></iframe>
+    </div>
   </div>
 </div>
 
@@ -5203,12 +5366,17 @@ async function handlePdfUpload(e) {
 
 function viewPdf(id, title) {
   document.getElementById('pdf-viewer-title').textContent = title;
-  document.getElementById('pdf-iframe').src = `/api/pdfs/${id}/view`;
+  document.getElementById('pdf-iframe').src = `/api/pdfs/${id}/view#zoom=page-width&toolbar=0&navpanes=0&statusbar=0`;
+  const dl = document.getElementById('pdf-download');
+  dl.href = `/api/pdfs/${id}/download`;
+  dl.setAttribute('download', '');
   document.getElementById('pdf-viewer-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 function closePdfViewer() {
   document.getElementById('pdf-viewer-modal').classList.remove('open');
   document.getElementById('pdf-iframe').src = '';
+  document.body.style.overflow = '';
 }
 
 async function deletePdf(id) {
