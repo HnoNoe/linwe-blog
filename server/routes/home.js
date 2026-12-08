@@ -85,11 +85,19 @@ function tryOpenMeteo(lat, lon, onSuccess, onFail) {
 router.get('/weather', (req, res) => {
   const lat = parseFloat(req.query.lat);
   const lon = parseFloat(req.query.lon);
-  tryWttrIn(lat, lon, (data) => res.json(data), () => {
-    tryOpenMeteo(lat, lon, (data) => res.json(data), () => {
-      res.status(502).json({ error: '天气服务暂时不可用' });
-    });
-  });
+  // 只允许结束一次：wttr 超时/连接错误可能同时触发 error 与 timeout 回调，
+  // 重复 res.json 会抛 ERR_HTTP_HEADERS_SENT 并让 Node 进程退出。
+  let settled = false;
+  const done = (fn) => {
+    if (settled) return;
+    settled = true;
+    try { fn(); } catch (e) { console.error('[weather] reply failed:', e && e.message); }
+  };
+  tryWttrIn(lat, lon,
+    (data) => done(() => res.json(data)),
+    () => tryOpenMeteo(lat, lon,
+      (data) => done(() => res.json(data)),
+      () => done(() => res.status(502).json({ error: '天气服务暂时不可用' }))));
 });
 
 // Get announcement
