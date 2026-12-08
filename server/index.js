@@ -15,6 +15,9 @@ const PORT = process.env.PORT || 3000;
   if (!fs.existsSync(fullPath)) fs.mkdirSync(fullPath, { recursive: true });
 });
 
+// GitHub Webhook：必须在 body 解析之前挂载（HMAC 需要原始 body）
+app.use('/api/deploy', require('./routes/deploy'));
+
 // Body parsing
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));

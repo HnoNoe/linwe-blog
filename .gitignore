@@ -10,3 +10,10 @@ uploads/music/*.aac
 uploads/music/covers/
 uploads/pdfs/
 *.log
+
+# 部署日志（deploy/run.sh 追加写入）
+deploy/last-deploy.log
+
+# 历史备份文件与临时文件
+public/*.bak*
+*.tmp

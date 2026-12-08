@@ -8,22 +8,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-deep: #0d0e12;
-  --bg-mid: #11131a;
-  --bg-card: #161820;
-  --bg-hover: #1c1f2a;
-  --groove: #e8e4df;
-  --groove-p: #e2ddd6;
-  --groove-dim: #5c5854;
-  --groove-dimmer: #3d3a37;
-  --text: #c8d0f0;
-  --text-dim: #7a84a8;
-  --text-faint: #3a4060;
-  --accent: #e2ddd6;
-  --accent2: #e8e4df;
-  --danger: #f87171;
-  --success: #6ee7b7;
-  --border: #2a2826;
+  /* ── 纸面主题 2.0 token ── */
+  --paper: #ded7c4;
+  --paper-2: #d3ccb8;
+  --panel: #f5f1e4;
+  --panel-2: #ece6d4;
+  --ink: #23221d;
+  --ink-2: #4b473c;
+  --muted: #6f6959;
+  --line: #8f8774;
+  --line-2: #b7af9a;
+  --line-dark: #5d574a;
+  --bevel: #fffbe9;
+  --field: #fffdf2;
+  --on-accent: #fff8e6;
+  --link: #1c4a9c;
+  --accent-2: #c25a38;
+  --ok: #2d6a3a;
+  --warn: #8a5a12;
+  --err: #9c2b24;
+  --stage: #08080a;
+  --font: Tahoma, "Microsoft YaHei", "Droid Sans Fallback", sans-serif;
+  --serif: "Songti SC", "SimSun", "Times New Roman", Georgia, serif;
+  /* ── 旧 token 映射（旧规则自动跟随纸面） ── */
+  --bg-deep: var(--paper);
+  --bg-mid: var(--paper-2);
+  --bg-card: var(--panel);
+  --bg-hover: var(--panel-2);
+  --groove: var(--ink);
+  --groove-p: var(--ink-2);
+  --groove-dim: var(--line);
+  --groove-dimmer: var(--line-2);
+  --text: var(--ink);
+  --text-dim: var(--ink-2);
+  --text-faint: var(--muted);
+  --accent: #a8472a;
+  --accent2: #c25a38;
+  --danger: var(--err);
+  --success: var(--ok);
+  --border: var(--line-2);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,9 +54,9 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'SimSun', 'NSimSun', '宋体', '新宋体', serif;
-  background: var(--bg-deep);
-  color: var(--text);
+  font-family: var(--font);
+  background: var(--paper);
+  color: var(--ink);
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -1539,6 +1562,662 @@ hr.groove-line::after {
   background: var(--bg-deep);
   padding: 0 8px;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   PAPER THEME 2.0 — screenroom 早期互联网纸面风（2026-12-08）
+   覆盖在旧深色样式之后；所有颜色走 token，body.theme-dark 时回退夜间值。
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --paper: #ded7c4;
+  --paper-2: #d3ccb8;
+  --panel: #f5f1e4;
+  --panel-2: #ece6d4;
+  --ink: #23221d;
+  --ink-2: #4b473c;
+  --muted: #6f6959;
+  --line: #8f8774;
+  --line-2: #b7af9a;
+  --line-dark: #5d574a;
+  --bevel: #fffbe9;
+  --field: #fffdf2;
+  --on-accent: #fff8e6;
+  --ok: #2d6a3a;
+  --warn: #8a5a12;
+  --err: #9c2b24;
+  --stage: #08080a;
+  --font: Tahoma, "Microsoft YaHei", "Droid Sans Fallback", sans-serif;
+  --serif: "Songti SC", "SimSun", "Times New Roman", Georgia, serif;
+
+}
+
+body {
+  background: var(--paper);
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .16) 0 1px, transparent 1px 3px);
+  color: var(--ink);
+  font: 13px/1.6 var(--font);
+  -webkit-font-smoothing: auto;
+
+  /* legacy token aliases: declared on body so var() resolves per theme */
+  --bg-deep: var(--paper);
+  --bg-mid: var(--paper-2);
+  --bg-card: var(--panel);
+  --bg-hover: var(--panel-2);
+  --groove: var(--ink);
+  --groove-p: var(--ink-2);
+  --groove-dim: var(--line);
+  --groove-dimmer: var(--line-2);
+  --text: var(--ink);
+  --text-dim: var(--ink-2);
+  --text-faint: var(--muted);
+  --link: #1c4a9c;
+  --accent: #a8472a;
+  --accent-2: #c25a38;
+  --accent2: #c25a38;
+  --danger: var(--err);
+  --success: var(--ok);
+  --border: var(--line-2);
+}
+
+body.theme-dark {
+  --paper: #0d0e12;
+  --paper-2: #11131a;
+  --panel: #161820;
+  --panel-2: #1c1f2a;
+  --ink: #c8d0f0;
+  --ink-2: #7a84a8;
+  --muted: #5c5854;
+  --line: #3d3a37;
+  --line-2: #2a2826;
+  --line-dark: #5c5854;
+  --bevel: #2f2f33;
+  --field: #11131a;
+  --on-accent: #0d0e12;
+  --link: #9db4e8;
+  --accent: #e2ddd6;
+  --accent-2: #e8e4df;
+  background-image: none;
+  color: var(--ink);
+}
+
+a { color: var(--link); }
+a:hover { color: var(--accent); }
+
+/* 点阵与猫：纸面上淡化为铅笔稿 */
+#cat-bg svg:not(.dot-matrix-svg) { opacity: .12; filter: grayscale(1) sepia(.35); }
+#cat-bg .dot-matrix-svg { opacity: .10; }
+body.theme-dark #cat-bg svg:not(.dot-matrix-svg) { opacity: .45; filter: none; }
+body.theme-dark #cat-bg .dot-matrix-svg { opacity: .14; }
+
+/* ── HERO（原本就是米白，收成纸面） ───────────────────── */
+#hero {
+  background: var(--panel-2);
+  border-bottom: 2px solid var(--line-dark);
+}
+#hero::after { background: linear-gradient(to bottom, transparent, rgba(93, 87, 74, .22)); }
+#hero-time { font-family: var(--serif); color: var(--ink); font-weight: 700; }
+#hero-date { font-family: 'Space Mono', monospace; color: var(--muted); }
+#hero-weather-temp { font-family: var(--serif); color: var(--ink); }
+#hero-weather-desc { color: var(--muted); }
+#hero-cat { opacity: .85; }
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav {
+  background: var(--panel);
+  backdrop-filter: none;
+  border-bottom: 2px solid var(--line-dark);
+  box-shadow: inset 0 1px 0 var(--bevel), 0 2px 0 rgba(93, 87, 74, .12);
+  padding: 0 28px;
+}
+.nav-logo { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: .04em; }
+.nav-logo::before { content: '▣'; color: var(--accent); font-size: 12px; }
+.nav-links { background: transparent; border: none; box-shadow: none; padding: 0; gap: 0; border-radius: 0; }
+.nav-links li a, .nav-links li button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 12px;
+  padding: 6px 10px;
+  box-shadow: none;
+  letter-spacing: .02em;
+  text-shadow: none;
+}
+.nav-links li a:hover, .nav-links li button:hover {
+  color: var(--link);
+  background: var(--panel-2);
+  border-color: var(--line-2);
+  box-shadow: none;
+  transform: none;
+}
+.nav-links li a.active {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+}
+.nav-links li a:active, .nav-links li button:active { transform: none; box-shadow: none; }
+.nav-divider { background: var(--line-2); height: 18px; margin: 0 10px; }
+.nav-links .nav-ext a { color: var(--link); border-left: 1px solid var(--line-2); }
+.nav-links .nav-ext a:hover { color: var(--accent); }
+#btn-auth, #btn-logout, #user-badge {
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 0 !important;
+  background: var(--panel-2) !important;
+  color: var(--ink-2) !important;
+  font-family: var(--font);
+  box-shadow: none !important;
+}
+#btn-auth:hover, #btn-logout:hover { background: var(--panel) !important; color: var(--accent) !important; }
+#user-badge { padding: 2px 8px; font-size: 11px; }
+
+/* ── PAGES / TITLES ──────────────────────────────────── */
+.page-title, .modal-title, .diary-header h2, .guestbook-title, .section-title,
+.admin-section-title, .player-title, .pdf-title, .album-name, .drive-sidebar-header,
+.drive-section-title, .login-card h1 {
+  font-family: var(--serif) !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  letter-spacing: .04em;
+}
+.page-title {
+  font-size: clamp(24px, 3vw, 32px);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.page-title::before { background: var(--accent); box-shadow: none; width: 56px; height: 2px; }
+/* 纸面主题下「挖空方框」字符改为普通墨字，避免字母挖空后不可读 */
+.page-title-char.char-hollow,
+.nav-logo-char.char-hollow,
+.title-chars-animated .char-hollow {
+  background: transparent !important;
+  width: auto !important;
+  height: auto !important;
+  line-height: inherit !important;
+  -webkit-text-fill-color: var(--ink);
+}
+.page-title-char.char-hollow .char-hollow-inner,
+.nav-logo-char.char-hollow .char-hollow-inner,
+.title-chars-animated .char-hollow .char-hollow-inner {
+  display: inline !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-stroke: 0 !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  color: var(--ink) !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* ── 通用控件：方角 + 2px 立体边框 ───────────────────── */
+.btn, .btn-primary, .btn-ghost, .btn-danger, .toggle-btn, .btn-copy-version,
+.drive-file-row .btn-download, .drive-actions-cell button {
+  border-radius: 0 !important;
+  border: 2px solid !important;
+  border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel) !important;
+  background: var(--panel-2) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  font-family: var(--font);
+  text-shadow: none;
+}
+.btn:hover, .btn-ghost:hover, .toggle-btn:hover, .btn-copy-version:hover,
+.drive-file-row .btn-download:hover, .drive-actions-cell button:hover {
+  background: #f7f3e1 !important;
+  color: var(--ink) !important;
+}
+body.theme-dark .btn:hover, body.theme-dark .btn-ghost:hover,
+body.theme-dark .toggle-btn:hover, body.theme-dark .btn-copy-version:hover,
+body.theme-dark .drive-file-row .btn-download:hover,
+body.theme-dark .drive-actions-cell button:hover { background: var(--panel) !important; }
+.btn:active, .btn-ghost:active, .toggle-btn:active, .drive-actions-cell button:active {
+  border-color: var(--line-dark) var(--bevel) var(--bevel) var(--line-dark) !important;
+  background: #e6dfc9 !important;
+  transform: none !important;
+}
+.btn-primary {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: #d98a68 #5f2412 #5f2412 #d98a68 !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em;
+}
+.btn-primary:hover { background: var(--accent-2) !important; color: var(--on-accent) !important; }
+.btn-primary:active { background: #8f3a22 !important; transform: none !important; }
+.btn-danger { color: var(--err) !important; }
+.btn-danger:hover { background: #e8c9bf !important; color: var(--err) !important; }
+.btn-sm { padding: 3px 8px !important; font-size: 12px !important; }
+
+/* ── 卡片 / 面板 ─────────────────────────────────────── */
+.announcement-box, .diary-editor, .diary-item, .guestbook-item, .guestbook-form-wrap,
+.music-player, .tool-btn, .pdf-card, .drive-sidebar, .drive-content, .admin-table-wrap,
+#music-upload-progress, .upload-zone {
+  background: var(--panel) !important;
+  border: 1px solid var(--line-2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.announcement-box { border-left: 3px solid var(--accent) !important; }
+.diary-item:hover, .guestbook-item:hover, .pdf-card:hover { border-color: var(--line-dark) !important; }
+.diary-item-header, .guestbook-item-header, .music-item, .section-header { border-radius: 0 !important; }
+.diary-item-body { border-top: 1px solid var(--line-2); }
+
+/* ── 表单控件：内凹方角 ──────────────────────────────── */
+.form-input, .form-textarea, .form-select, #diary-textarea,
+#announcement-edit-input, .guestbook-input, .drive-search input, .drive-move-modal .form-select {
+  background: var(--field) !important;
+  border: 2px solid !important;
+  border-color: var(--line-2) var(--bevel) var(--bevel) var(--line-2) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--font);
+  box-shadow: none !important;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus, #diary-textarea:focus,
+#announcement-edit-input:focus, .drive-search input:focus {
+  border-color: var(--link) !important;
+  box-shadow: 0 0 0 1px var(--link) !important;
+  outline: none !important;
+}
+
+/* ── 弹窗 ────────────────────────────────────────────── */
+.modal-overlay { background: rgba(35, 34, 29, .55); backdrop-filter: none; }
+.modal {
+  background: var(--panel) !important;
+  border: 2px solid !important;
+  border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(60, 54, 40, .35) !important;
+}
+.modal-close { border-radius: 0 !important; }
+.auth-tabs { border-bottom: 1px solid var(--line-dark); }
+.auth-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── 音乐 ────────────────────────────────────────────── */
+.music-player { border: 2px solid !important; border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel) !important; }
+.player-cover {
+  border-radius: 0 !important;
+  background: var(--stage);
+  border: 2px solid var(--line-dark) !important;
+  box-shadow: 3px 3px 0 rgba(93, 87, 74, .25) !important;
+}
+.player-title, .music-item-title { color: var(--ink) !important; }
+.ctrl-btn { color: var(--ink-2); border-radius: 0; }
+.ctrl-btn:hover { color: var(--accent); }
+.ctrl-btn.play-btn {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border: 2px solid !important;
+  border-color: #d98a68 #5f2412 #5f2412 #d98a68 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+.progress-bar, .volume-bar, .upload-prog-track {
+  background: var(--line-2) !important;
+  border-radius: 0 !important;
+  height: 6px;
+}
+.progress-fill, .volume-fill, .upload-prog-fill {
+  background: var(--accent) !important;
+  border-radius: 0 !important;
+}
+.music-item { border-bottom: 1px dotted var(--line-2); }
+.music-item:hover { background: var(--panel-2) !important; }
+.music-item.playing { background: var(--panel-2) !important; border-color: var(--accent) !important; }
+.music-thumb { border-radius: 0 !important; border: 1px solid var(--line-dark) !important; }
+.music-playing-indicator { color: var(--accent) !important; }
+
+/* ── 工具 / PDF ─────────────────────────────────────── */
+.tool-btn { border: 2px solid !important; border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel) !important; }
+.tool-btn:hover { transform: translate(-1px, -1px) !important; box-shadow: 3px 3px 0 rgba(93, 87, 74, .25) !important; border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel) !important; }
+.tool-icon, .tool-icon-fallback { border-radius: 0 !important; background: var(--panel-2) !important; }
+.pdf-card { border: 2px solid !important; border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel) !important; }
+.pdf-card:hover { box-shadow: 3px 3px 0 rgba(93, 87, 74, .2) !important; }
+.pdf-icon { color: var(--accent); }
+.pdf-iframe { border: 1px solid var(--line-dark); background: #fff; }
+.upload-zone { border: 2px dashed var(--line-dark) !important; }
+.upload-zone:hover, .upload-zone.dragover { border-color: var(--accent) !important; background: var(--panel-2) !important; }
+
+/* ── 留言 / 日记 ─────────────────────────────────────── */
+.guestbook-item-user, .diary-item-date, .diary-date { color: var(--accent) !important; }
+.diary-date, .guestbook-item-time { font-family: 'Space Mono', monospace; }
+
+/* ── 表格 ────────────────────────────────────────────── */
+.admin-table th {
+  background: var(--panel-2);
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.admin-table td { border: 1px solid var(--line-2); color: var(--ink); }
+.admin-table-wrap { border: 2px solid var(--line-dark) !important; }
+
+/* ── TOAST / 版本条 ─────────────────────────────────── */
+.toast {
+  background: var(--panel) !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  box-shadow: 3px 3px 0 rgba(60, 54, 40, .3) !important;
+}
+.toast.success { border-left: 4px solid var(--ok) !important; }
+.toast.error { border-left: 4px solid var(--err) !important; }
+.toast.info { border-left: 4px solid var(--link) !important; }
+.app-version-bar { color: var(--muted); }
+.app-version-code { color: var(--ink); }
+
+/* ── 传送门卡片 ─────────────────────────────────────── */
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.portal-card {
+  position: relative;
+  display: block;
+  padding: 18px 20px 16px;
+  background: var(--panel);
+  border: 2px solid;
+  border-color: var(--bevel) var(--line-dark) var(--line-dark) var(--bevel);
+  box-shadow: 3px 3px 0 rgba(93, 87, 74, .22);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.portal-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 rgba(93, 87, 74, .28);
+  color: var(--ink);
+}
+.portal-kind {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.portal-card h3 {
+  margin: 6px 0 4px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.portal-card p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.portal-arrow { position: absolute; right: 16px; top: 14px; color: var(--accent); font-size: 17px; }
+
+/* ── 网盘 2.0 ───────────────────────────────────────── */
+.drive-head {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 14px;
+  margin-bottom: 16px;
+  align-items: end;
+}
+.drive-usage {
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  padding: 10px 14px;
+}
+.drive-usage-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.drive-usage-top b { font-family: var(--serif); color: var(--ink); }
+.drive-usage-track {
+  height: 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-dark);
+  overflow: hidden;
+}
+.drive-usage-fill { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.drive-usage-fill.warn { background: var(--warn); }
+.drive-usage-fill.err { background: var(--err); }
+.drive-search { display: flex; gap: 6px; }
+.drive-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.drive-layout { grid-template-columns: 230px 1fr; gap: 18px; }
+.drive-sidebar { padding: 12px 10px; }
+.drive-sidebar-header {
+  border-bottom: 1px solid var(--line-dark);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.drive-tree-item {
+  border-radius: 0;
+  padding: 5px 8px;
+  gap: 5px;
+}
+.drive-tree-item:hover { background: var(--panel-2); }
+.drive-tree-item.active {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+.drive-tree-item.active .chevron { color: var(--on-accent); }
+.drive-tree-children { margin-left: 12px; border-left: 1px dotted var(--line); padding-left: 6px; }
+.drive-tree-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drive-tree-actions { display: none; gap: 2px; flex: none; }
+.drive-tree-item:hover .drive-tree-actions { display: inline-flex; }
+.drive-tree-actions button {
+  border: 1px solid var(--line-dark) !important;
+  background: var(--panel) !important;
+  color: var(--ink-2) !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  line-height: 15px;
+  cursor: pointer;
+  border-radius: 0;
+}
+.drive-tree-actions button:hover { background: var(--panel-2) !important; color: var(--accent) !important; }
+.drive-content { padding: 16px; }
+.drive-toolbar {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 12px;
+  gap: 10px;
+}
+.drive-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; font-size: 13px; }
+.drive-crumb {
+  border: none;
+  background: none;
+  color: var(--link);
+  cursor: pointer;
+  padding: 1px 4px;
+  font: inherit;
+}
+.drive-crumb:hover { color: var(--accent); text-decoration: underline; }
+.drive-crumb.current { color: var(--ink); font-weight: 700; cursor: default; }
+.drive-crumb.current:hover { text-decoration: none; color: var(--ink); }
+.drive-crumb-sep { color: var(--muted); }
+.drive-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.drive-search-note {
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px dashed var(--line-dark);
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--panel-2);
+}
+.drive-upload-progress {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line-dark);
+}
+.drive-upload-title { font-size: 12px; color: var(--ink); margin-bottom: 6px; }
+.drive-upload-track { height: 8px; background: var(--panel-2); border: 1px solid var(--line-2); overflow: hidden; }
+.drive-upload-fill { height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.drive-upload-status { margin-top: 5px; font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.drive-file-list { min-height: 120px; }
+.drive-file-header {
+  font-weight: 700;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line-dark);
+  margin-bottom: 0;
+  padding: 0 10px 6px;
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+.drive-file-row,
+.drive-file-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 100px 48px 62px 150px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px dotted var(--line-2);
+  border-radius: 0;
+  font-size: 13px;
+}
+.drive-file-row:hover { background: var(--panel-2) !important; }
+.drive-file-row .name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.drive-file-row .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drive-file-icon { flex: none; width: 22px; text-align: center; font-size: 15px; line-height: 1; }
+.drive-file-row .meta { color: var(--muted); font-size: 12px; font-family: 'Space Mono', monospace; }
+.drive-file-row .meta.upload-time { font-family: var(--font); }
+.drive-actions-cell { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.drive-actions-cell button, .drive-actions-cell a.btn-download {
+  padding: 2px 7px !important;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
+.drive-folder-row .name { font-weight: 700; }
+.drive-folder-row .drive-file-icon { color: var(--accent); }
+.drive-empty { padding: 34px 10px; text-align: center; color: var(--muted); font-size: 13px; }
+.drive-section-title {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 4px;
+}
+.drive-preview-modal {
+  max-width: 92vw !important;
+  width: 92vw !important;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+.drive-preview-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel-2);
+  border: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.drive-preview-body img { max-width: 100%; max-height: 100%; object-fit: contain; background: var(--stage); margin: auto; }
+.drive-preview-body iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+.drive-preview-body pre {
+  flex: 1;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 12px/1.7 'Space Mono', monospace;
+  color: var(--ink);
+}
+.drive-preview-body audio, .drive-preview-body video { max-width: 96%; }
+.drive-modal-actions { display: flex; gap: 8px; margin-top: 18px; }
+.drive-modal-actions .btn { flex: 1; justify-content: center; }
+.drive-login-hint {
+  border: 1px dashed var(--line-dark);
+  background: var(--panel);
+  color: var(--ink-2) !important;
+}
+.drive-login-hint a { color: var(--link); }
+
+/* ── 响应式补齐 ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: nowrap;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .nav-logo { font-size: 12px; flex: 0 0 auto; letter-spacing: .02em; }
+  .nav-logo::before { display: none; }
+  .nav-links {
+    order: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 2px;
+    border-top: none;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-links li { flex: 0 0 auto; }
+  .nav-links li a, .nav-links li button { white-space: nowrap; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-divider { display: none; }
+  #nav-auth, #nav-user { flex: 0 0 auto; }
+  #btn-auth, #nav-user button { padding: 4px 8px; font-size: 11px; white-space: nowrap; }
+  .portal-grid { grid-template-columns: 1fr; }
+  .drive-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  nav { padding: 5px 10px; }
+  .nav-links li a, .nav-links li button { padding: 5px 8px; font-size: 11px; }
+  .page-title { margin-bottom: 22px; }
+  .drive-file-header { display: none; }
+  .drive-file-row {
+    grid-template-columns: minmax(0, 1fr) 60px 64px;
+    gap: 6px;
+    row-gap: 2px;
+    padding: 8px;
+  }
+  .drive-file-row .meta.upload-time,
+  .drive-file-row .meta.est-time { display: none; }
+  .drive-file-row .drive-actions-cell {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .drive-layout { grid-template-columns: 1fr; }
+  .drive-sidebar { order: 1; }
+  .drive-content { order: 2; }
+  .drive-toolbar { flex-direction: column; align-items: stretch; }
+  .drive-search { width: 100%; }
+  .portal-card h3 { font-size: 18px; }
+}
+@media (max-width: 400px) {
+  .nav-logo { font-size: 11px; }
+  .portal-card { padding: 14px 14px 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -1625,7 +2304,9 @@ hr.groove-line::after {
       <li><a href="#" class="nav-link" data-page="drive">我的网盘</a></li>
       <li><a href="/cv/" class="nav-link">个人简历</a></li>
       <li id="nav-admin-wrap" style="display:none"><a href="#" class="nav-link" data-page="admin">管理后台</a></li>
-      <li><button type="button" class="nav-link" id="btn-theme-toggle" onclick="toggleTheme()" title="切换白天/夜间">夜间模式</button></li>
+      <li><button type="button" class="nav-link" id="btn-theme-toggle" onclick="toggleTheme()" title="切换纸面/夜间">夜间模式</button></li>
+      <li class="nav-ext"><a href="https://191.40.37.22.sslip.io/video/" target="_blank" rel="noopener noreferrer" title="放映室（新窗口）">放映室 ↗</a></li>
+      <li class="nav-ext"><a href="https://github.com/HnoNoe/linwe-blog" target="_blank" rel="noopener noreferrer" title="GitHub 仓库（新窗口）">GitHub ↗</a></li>
     </ul>
     <div class="nav-divider"></div>
     <div id="nav-auth">
@@ -1656,6 +2337,21 @@ hr.groove-line::after {
       <div style="margin-top:10px;display:flex;gap:8px" id="ann-btn-row" style="display:none">
         <button class="btn btn-ghost btn-sm" id="btn-edit-ann" onclick="editAnnouncement()" style="display:none">编辑公告</button>
       </div>
+    </div>
+
+    <div class="portal-grid">
+      <a class="portal-card" href="https://191.40.37.22.sslip.io/video/" target="_blank" rel="noopener noreferrer">
+        <span class="portal-kind">放映室 / SCREENROOM</span>
+        <span class="portal-arrow">↗</span>
+        <h3>放映室</h3>
+        <p>早期互联网式的影片陈列间：录像带、放映机与深夜片单。</p>
+      </a>
+      <a class="portal-card" href="https://github.com/HnoNoe/linwe-blog" target="_blank" rel="noopener noreferrer">
+        <span class="portal-kind">源代码 / REPOSITORY</span>
+        <span class="portal-arrow">↗</span>
+        <h3>GitHub</h3>
+        <p>本站的全部代码、部署脚本与更新记录，都在这个仓库里。</p>
+      </a>
     </div>
 
     <div class="diary-section">
@@ -1788,6 +2484,22 @@ hr.groove-line::after {
       <a href="#" onclick="openAuthModal(); return false;">登录</a> 后即可浏览与下载
     </div>
     <div id="drive-main" style="display:none">
+      <div class="drive-head">
+        <div class="drive-usage" id="drive-usage-box">
+          <div class="drive-usage-top">
+            <span>存储容量 <b id="drive-usage-text">—</b></span>
+            <span id="drive-usage-files"></span>
+          </div>
+          <div class="drive-usage-track"><div class="drive-usage-fill" id="drive-usage-fill"></div></div>
+        </div>
+        <div class="drive-search">
+          <input type="search" id="drive-search-input" placeholder="搜索文件 / 文件夹" aria-label="搜索网盘"
+                 onkeydown="if(event.key==='Enter'){event.preventDefault();driveSearch();}">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="driveSearch()">搜索</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="drive-search-clear" onclick="driveClearSearch()" style="display:none">退出搜索</button>
+        </div>
+      </div>
+
       <div class="drive-layout">
         <div class="drive-sidebar">
           <div class="drive-sidebar-header">
@@ -1798,12 +2510,19 @@ hr.groove-line::after {
         </div>
         <div class="drive-content">
           <div class="drive-toolbar">
-            <span id="drive-current-path" class="drive-current-path">根目录</span>
-            <div id="drive-upload-wrap" style="display:none">
+            <nav id="drive-breadcrumb" class="drive-breadcrumb" aria-label="当前路径"><span class="drive-crumb current">根目录</span></nav>
+            <div class="drive-actions" id="drive-upload-wrap" style="display:none">
               <input type="file" id="drive-file-input" multiple onchange="driveUploadFiles(event)">
-              <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('drive-file-input').click()">上传文件</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('drive-file-input').click()">上传文件</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="driveCreateFolder()">新建文件夹</button>
             </div>
           </div>
+          <div id="drive-upload-progress" class="drive-upload-progress" style="display:none">
+            <div class="drive-upload-title" id="drive-upload-title">上传中…</div>
+            <div class="drive-upload-track"><div class="drive-upload-fill" id="drive-upload-fill"></div></div>
+            <div class="drive-upload-status" id="drive-upload-status"></div>
+          </div>
+          <div id="drive-search-note" class="drive-search-note" style="display:none"></div>
           <div id="drive-file-list" class="drive-file-list">
             <div class="loading"><div class="spinner"></div><br>加载中...</div>
           </div>
@@ -2030,6 +2749,33 @@ hr.groove-line::after {
 </div>
 
 <!-- Toast container -->
+<!-- Drive: 移动目标选择 -->
+<div class="modal-overlay" id="drive-move-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="driveCloseMove()">✕</button>
+    <div class="modal-title" id="drive-move-title">移动到文件夹</div>
+    <div class="form-group">
+      <label class="form-label">目标文件夹</label>
+      <select class="form-select" id="drive-move-select"></select>
+    </div>
+    <div class="drive-modal-actions">
+      <button type="button" class="btn btn-primary" onclick="driveConfirmMove()">确定</button>
+      <button type="button" class="btn btn-ghost" onclick="driveCloseMove()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drive: 文件预览 -->
+<div class="modal-overlay" id="drive-preview-modal">
+  <div class="modal drive-preview-modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-shrink:0">
+      <span class="modal-title" style="margin:0" id="drive-preview-title">预览</span>
+      <button class="modal-close" style="position:static" onclick="driveClosePreview()">✕</button>
+    </div>
+    <div id="drive-preview-body" class="drive-preview-body"></div>
+  </div>
+</div>
+
 <div id="toast-container"></div>
 
 <!-- 打包版本号：便于复制到服务器核对 -->
@@ -2285,30 +3031,28 @@ function initNavLogoChars() {
 
 const THEME_KEY = 'blog-theme';
 
-function applyTheme(isLight) {
+function applyTheme(isPaper) {
   var el = document.getElementById('btn-theme-toggle');
-  if (isLight) {
-    document.body.classList.add('theme-light');
+  if (isPaper) {
+    document.body.classList.remove('theme-dark');
+    document.body.classList.remove('theme-light');
     if (el) el.textContent = '夜间模式';
   } else {
     document.body.classList.remove('theme-light');
-    if (el) el.textContent = '白天模式';
+    document.body.classList.add('theme-dark');
+    if (el) el.textContent = '纸面模式';
   }
-  try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+  try { localStorage.setItem(THEME_KEY, isPaper ? 'light' : 'dark'); } catch (e) {}
 }
 
 function toggleTheme() {
-  var isLight = document.body.classList.contains('theme-light');
-  applyTheme(!isLight);
+  applyTheme(document.body.classList.contains('theme-dark'));
 }
 
 function initTheme() {
-  try {
-    var saved = localStorage.getItem(THEME_KEY);
-    applyTheme(saved !== 'dark');
-  } catch (e) {
-    applyTheme(true);
-  }
+  var saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+  applyTheme(saved !== 'dark');
 }
 
 async function init() {
@@ -3331,18 +4075,35 @@ async function adminDeleteInvite(id) {
   else toast(data.error || '删除失败', 'error');
 }
 
+
 // ═══════════════════════════════════════════
-// DRIVE PAGE（我的网盘）
+// DRIVE PAGE（我的网盘 2.0：面包屑/搜索/容量/预览/多文件进度）
+// 新接口优先，旧接口降级（后端上线前后都可工作）
 // ═══════════════════════════════════════════
 let driveFolderTree = [];
+let driveFolderFlat = [];
+let driveFolderMap = {};
 let driveCurrentFolderId = 1;
 let driveCurrentFolderName = '根目录';
+let driveLoadedFiles = [];
+let driveSearchActive = false;
+let driveMoveState = null;
+
+function driveIsAdmin() { return !!(currentUser && currentUser.role === 'admin'); }
+
+function driveRootId() {
+  var roots = driveFolderTree || [];
+  for (var i = 0; i < roots.length; i++) {
+    if (roots[i] && roots[i].id != null) return roots[i].id;
+  }
+  return 1;
+}
 
 function loadDrive() {
-  const hint = document.getElementById('drive-login-hint');
-  const main = document.getElementById('drive-main');
-  const btnNewFolder = document.getElementById('drive-btn-new-folder');
-  const uploadWrap = document.getElementById('drive-upload-wrap');
+  var hint = document.getElementById('drive-login-hint');
+  var main = document.getElementById('drive-main');
+  var btnNewFolder = document.getElementById('drive-btn-new-folder');
+  var uploadWrap = document.getElementById('drive-upload-wrap');
   if (!currentUser) {
     if (hint) hint.style.display = 'block';
     if (main) main.style.display = 'none';
@@ -3350,103 +4111,255 @@ function loadDrive() {
   }
   if (hint) hint.style.display = 'none';
   if (main) main.style.display = 'block';
-  if (btnNewFolder) btnNewFolder.style.display = currentUser.role === 'admin' ? 'inline-block' : 'none';
-  if (uploadWrap) uploadWrap.style.display = currentUser.role === 'admin' ? 'block' : 'none';
-  loadDriveFolders();
-  loadDriveFiles(driveCurrentFolderId);
+  var admin = driveIsAdmin();
+  if (btnNewFolder) btnNewFolder.style.display = admin ? 'inline-block' : 'none';
+  if (uploadWrap) uploadWrap.style.display = admin ? 'flex' : 'none';
+
+  if (driveCurrentFolderId == null) driveCurrentFolderId = 1;
+  loadDriveUsage();
+  loadDriveTree().then(function () {
+    if (!driveFolderMap[driveCurrentFolderId]) {
+      driveCurrentFolderId = driveRootId();
+    }
+    driveRenderBreadcrumb();
+    loadDriveFiles(driveCurrentFolderId);
+  }).catch(function () {
+    loadDriveFiles(driveCurrentFolderId);
+  });
 }
 
-async function loadDriveFolders() {
-  try {
-    const res = await fetch('/api/drive/folders');
-    if (!res.ok) return;
-    driveFolderTree = await res.json();
-    renderDriveTree();
-  } catch (e) { toast('加载文件夹失败', 'error'); }
+function loadDriveTree() {
+  return fetch('/api/drive/tree').then(function (res) {
+    if (res.ok) return res.json();
+    return fetch('/api/drive/folders').then(function (r2) { return r2.ok ? r2.json() : []; });
+  }).then(function (data) {
+    driveFolderTree = driveNormalizeFolders(data);
+    if (driveFolderTree.length && !driveFolderMap[driveCurrentFolderId]) {
+      driveCurrentFolderId = driveRootId();
+    }
+    driveRenderTree();
+    driveRenderBreadcrumb();
+    return driveFolderTree;
+  }).catch(function () {
+    driveFolderTree = [];
+    driveRenderTree();
+    return [];
+  });
 }
 
-function renderDriveTree() {
-  const el = document.getElementById('drive-tree');
+function driveNormalizeFolders(data) {
+  driveFolderMap = {};
+  driveFolderFlat = [];
+  if (!Array.isArray(data)) return [];
+  var nested = data.some(function (n) { return n && Object.prototype.hasOwnProperty.call(n, 'children'); });
+
+  function walk(node) {
+    var copy = Object.assign({}, node);
+    driveFolderMap[copy.id] = copy;
+    var kids = Array.isArray(copy.children) ? copy.children.map(walk) : [];
+    copy.children = kids;
+    driveFolderFlat.push(copy);
+    return copy;
+  }
+
+  if (nested) {
+    var roots = [];
+    data.forEach(function (n) {
+      if (!n || n.id == null) return;
+      if (n.parent_id == null || !data.some(function (p) { return p && p.id === n.parent_id; })) {
+        roots.push(walk(n));
+      }
+    });
+    // 兜底：没有识别出的根则全部当作根
+    if (!roots.length) data.forEach(function (n) { if (n && n.id != null) roots.push(walk(n)); });
+    return roots;
+  }
+
+  var byId = {};
+  data.forEach(function (n) {
+    if (!n || n.id == null) return;
+    byId[n.id] = Object.assign({}, n, { children: [] });
+    driveFolderMap[n.id] = byId[n.id];
+    driveFolderFlat.push(byId[n.id]);
+  });
+  var rootNodes = [];
+  data.forEach(function (n) {
+    if (!n || n.id == null) return;
+    var node = byId[n.id];
+    var pid = n.parent_id;
+    if (pid != null && byId[pid] && pid !== n.id) byId[pid].children.push(node);
+    else rootNodes.push(node);
+  });
+  return rootNodes;
+}
+
+function driveRenderTree() {
+  var el = document.getElementById('drive-tree');
   if (!el) return;
-  function hasDescendant(nodes, targetId) {
-    if (!nodes) return false;
-    for (var i = 0; i < nodes.length; i++) {
-      if (nodes[i].id === targetId) return true;
-      if (hasDescendant(nodes[i].children, targetId)) return true;
+  var admin = driveIsAdmin();
+
+  function activeBranch(id) {
+    var guard = 0;
+    var node = driveFolderMap[id];
+    while (node && guard++ < 60) {
+      if (node.id === driveCurrentFolderId) return true;
+      if (node.parent_id == null || node.parent_id === node.id) return false;
+      node = driveFolderMap[node.parent_id];
     }
     return false;
   }
+
   function render(nodes, level) {
     if (!nodes || !nodes.length) return '';
     return nodes.map(function (f) {
-      const hasChildren = f.children && f.children.length > 0;
-      const active = f.id === driveCurrentFolderId;
-      const expanded = hasChildren && (level === 0 || active || hasDescendant(f.children, driveCurrentFolderId));
-      const nameEsc = escHtml(f.name).replace(/'/g, "\\'");
-      let html = '<div class="drive-tree-item' + (active ? ' active' : '') + (expanded ? ' expanded' : '') + '" data-id="' + f.id + '" onclick="driveSelectFolder(' + f.id + ',\'' + nameEsc + '\')">';
-      html += hasChildren ? '<span class="chevron">▶</span>' : '<span class="chevron" style="visibility:hidden">▶</span>';
-      html += '<span class="drive-tree-name">' + escHtml(f.name) + '</span>';
-      if (currentUser && currentUser.role === 'admin' && f.id !== 1) html += '<button type="button" class="btn btn-ghost btn-sm drive-tree-del" onclick="event.stopPropagation(); driveDeleteFolder(' + f.id + ')" title="删除文件夹">✕</button>';
+      var hasChildren = f.children && f.children.length > 0;
+      var active = f.id === driveCurrentFolderId;
+      var expanded = hasChildren && (level === 0 || activeBranch(f.id));
+      var nameEsc = escHtml(f.name).replace(/'/g, "\\'");
+      var html = '<div class="drive-tree-item' + (active ? ' active' : '') + (expanded ? ' expanded' : '') + '" data-id="' + f.id + '">';
+      html += '<span class="chevron"' + (hasChildren ? '' : ' style="visibility:hidden"') + '>▶</span>';
+      html += '<span class="drive-tree-name" title="' + escHtml(f.name) + '">' + escHtml(f.name) + '</span>';
+      if (admin && f.id !== 1) {
+        html += '<span class="drive-tree-actions">';
+        html += '<button type="button" title="重命名" onclick="event.stopPropagation();driveRenameFolder(' + f.id + ',\'' + nameEsc + '\')">改</button>';
+        html += '<button type="button" title="移动到" onclick="event.stopPropagation();driveOpenMove(\'folder\',' + f.id + ',\'' + nameEsc + '\')">移</button>';
+        html += '<button type="button" title="删除" onclick="event.stopPropagation();driveDeleteFolder(' + f.id + ')">删</button>';
+        html += '</span>';
+      }
       html += '</div>';
       if (hasChildren) html += '<div class="drive-tree-children">' + render(f.children, level + 1) + '</div>';
       return html;
     }).join('');
   }
+
   el.innerHTML = render(driveFolderTree, 0) || '<div class="empty-text">暂无子文件夹</div>';
+  el.querySelectorAll('.drive-tree-item').forEach(function (item) {
+    item.addEventListener('click', function () {
+      var id = parseInt(item.getAttribute('data-id'), 10);
+      var folder = driveFolderMap[id];
+      driveSelectFolder(id, folder ? folder.name : '根目录');
+    });
+  });
+}
+
+function driveRenderBreadcrumb() {
+  var el = document.getElementById('drive-breadcrumb');
+  if (!el) return;
+  var chain = [];
+  var node = driveFolderMap[driveCurrentFolderId];
+  var guard = 0;
+  while (node && guard++ < 60) {
+    chain.unshift(node);
+    if (node.parent_id == null || node.parent_id === node.id) break;
+    node = driveFolderMap[node.parent_id];
+  }
+  if (!chain.length) chain.push({ id: 1, name: '根目录' });
+  var html = '';
+  chain.forEach(function (f, i) {
+    var isLast = i === chain.length - 1;
+    if (i > 0) html += '<span class="drive-crumb-sep">/</span>';
+    html += '<button type="button" class="drive-crumb' + (isLast ? ' current' : '') + '" onclick="driveSelectFolder(' + f.id + ',\'' + escHtml(f.name).replace(/'/g, "\\'") + '\')">' + escHtml(f.name) + '</button>';
+  });
+  el.innerHTML = html;
 }
 
 function driveSelectFolder(id, name) {
   driveCurrentFolderId = id;
   driveCurrentFolderName = name || '根目录';
-  document.getElementById('drive-current-path').textContent = driveCurrentFolderName;
+  driveSearchActive = false;
+  var note = document.getElementById('drive-search-note');
+  if (note) note.style.display = 'none';
+  var clear = document.getElementById('drive-search-clear');
+  if (clear) clear.style.display = 'none';
+  driveRenderBreadcrumb();
+  driveRenderTree();
   loadDriveFiles(id);
-  renderDriveTree();
+}
+
+function driveRenderFiles(files, childFolders) {
+  var listEl = document.getElementById('drive-file-list');
+  if (!listEl) return;
+  var admin = driveIsAdmin();
+  var html = '';
+  var header = '<div class="drive-file-header drive-file-row">' +
+    '<span>文件名</span><span>大小</span><span>上传时间</span><span>下载</span><span>预估</span><span>操作</span></div>';
+
+  if (childFolders && childFolders.length) {
+    html += childFolders.map(function (f) {
+      var nameEsc = escHtml(f.name).replace(/'/g, "\\'");
+      return '<div class="drive-file-row drive-folder-row">' +
+        '<span class="name" onclick="driveSelectFolder(' + f.id + ',\'' + nameEsc + '\')"><span class="drive-file-icon">▣</span><span class="fname">' + escHtml(f.name) + '</span></span>' +
+        '<span class="meta">' + (f.file_count != null ? f.file_count + ' 项' : '文件夹') + '</span>' +
+        '<span class="meta upload-time">' + (f.created_at ? formatDate(f.created_at) : '—') + '</span>' +
+        '<span class="meta">—</span><span class="meta est-time">—</span>' +
+        '<div class="drive-actions-cell">' +
+          (admin ? '<button type="button" onclick="event.stopPropagation();driveRenameFolder(' + f.id + ',\'' + nameEsc + '\')">改名</button>' +
+                   '<button type="button" onclick="event.stopPropagation();driveOpenMove(\'folder\',' + f.id + ',\'' + nameEsc + '\')">移动</button>' +
+                   '<button type="button" onclick="event.stopPropagation();driveDeleteFolder(' + f.id + ')">删除</button>' : '') +
+        '</div></div>';
+    }).join('');
+  }
+
+  if (!files || !files.length) {
+    if (!html) html = '<div class="drive-empty">此文件夹暂无文件</div>';
+  } else {
+    html += files.map(function (f) {
+      var t = driveFileType(f.original_name, f.mime);
+      var upTime = f.uploaded_at ? new Date(f.uploaded_at * 1000).toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+      var est = formatEstimateTime(f.estimated_seconds);
+      var nameEsc = escHtml(f.original_name).replace(/'/g, "\\'");
+      var actions = '';
+      if (t !== 'other' && t !== 'archive') actions += '<button type="button" onclick="event.stopPropagation();drivePreview(' + f.id + ',\'' + nameEsc + '\',\'' + escHtml(f.mime || '') + '\')">预览</button>';
+      actions += '<a class="btn-download" href="/api/drive/files/' + f.id + '/download" download>下载</a>';
+      if (admin) {
+        actions += '<button type="button" onclick="event.stopPropagation();driveRenameFile(' + f.id + ',\'' + nameEsc + '\')">改名</button>';
+        actions += '<button type="button" onclick="event.stopPropagation();driveOpenMove(\'file\',' + f.id + ',\'' + nameEsc + '\')">移动</button>';
+        actions += '<button type="button" onclick="event.stopPropagation();driveDeleteFile(event,' + f.id + ')">删除</button>';
+      }
+      var clickable = (t !== 'other' && t !== 'archive')
+        ? ' onclick="drivePreview(' + f.id + ',\'' + nameEsc + '\',\'' + escHtml(f.mime || '') + '\')"'
+        : '';
+      return '<div class="drive-file-row">' +
+        '<span class="name"' + clickable + '><span class="drive-file-icon">' + driveFileIcon(t) + '</span><span class="fname" title="' + escHtml(f.original_name) + '">' + escHtml(f.original_name) + '</span></span>' +
+        '<span class="meta">' + formatSize(f.file_size) + '</span>' +
+        '<span class="meta upload-time">' + upTime + '</span>' +
+        '<span class="meta">' + (f.download_count || 0) + ' 次</span>' +
+        '<span class="meta est-time">' + est + '</span>' +
+        '<div class="drive-actions-cell">' + actions + '</div></div>';
+    }).join('');
+  }
+  listEl.innerHTML = header + html;
 }
 
 async function loadDriveFiles(folderId) {
-  const listEl = document.getElementById('drive-file-list');
+  var listEl = document.getElementById('drive-file-list');
   if (!listEl) return;
   try {
-    const res = await fetch('/api/drive/files?folder_id=' + folderId);
+    var res = await fetch('/api/drive/files?folder_id=' + encodeURIComponent(folderId));
     if (!res.ok) {
-      const data = await res.json().catch(function () { return {}; });
-      if (res.status === 404 && data.error === '文件夹不存在') {
-        toast('文件夹不存在', 'error');
-        driveCurrentFolderId = 1;
+      var data = await res.json().catch(function () { return {}; });
+      if (res.status === 404) {
+        toast(data.error || '文件夹不存在', 'error');
+        driveCurrentFolderId = driveRootId();
         driveCurrentFolderName = '根目录';
-        loadDriveFolders();
-        loadDriveFiles(1);
+        driveRenderBreadcrumb();
+        loadDriveFiles(driveCurrentFolderId);
         return;
       }
-      listEl.innerHTML = '<div class="empty-state"><div class="empty-text">加载失败</div></div>';
+      listEl.innerHTML = '<div class="drive-empty">加载失败（' + res.status + '）</div>';
       return;
     }
-    const files = await res.json();
-    const pathEl = document.getElementById('drive-current-path');
-    if (pathEl) pathEl.textContent = driveCurrentFolderName;
-    const admin = currentUser && currentUser.role === 'admin';
-    if (!files.length) {
-      listEl.innerHTML = '<div class="empty-state"><div class="empty-text">此文件夹暂无文件</div></div>';
-      return;
-    }
-    const header = '<div class="drive-file-header drive-file-row">' +
-      '<span>文件名</span><span>大小</span><span>上传时间</span><span>下载量</span><span>估计下载时间</span><span>操作</span></div>';
-    const rows = files.map(function (f) {
-      const upTime = f.uploaded_at ? new Date(f.uploaded_at * 1000).toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
-      const est = formatEstimateTime(f.estimated_seconds);
-      const delBtn = admin ? '<button type="button" class="btn btn-danger btn-sm" onclick="driveDeleteFile(event,' + f.id + ')">删除</button>' : '';
-      return '<div class="drive-file-row">' +
-        '<span class="name">' + escHtml(f.original_name) + '</span>' +
-        '<span class="meta">' + formatSize(f.file_size) + '</span>' +
-        '<span class="meta">' + upTime + '</span>' +
-        '<span class="meta">' + (f.download_count || 0) + ' 次</span>' +
-        '<span class="meta">' + est + '</span>' +
-        '<div class="download-cell">' +
-          '<a href="/api/drive/files/' + f.id + '/download" class="btn-download" download>下载</a>' + delBtn +
-        '</div></div>';
-    }).join('');
-    listEl.innerHTML = header + rows;
-  } catch (e) { listEl.innerHTML = '<div class="empty-state"><div class="empty-text">加载失败</div></div>'; }
+    var files = await res.json();
+    if (!Array.isArray(files)) files = [];
+    driveLoadedFiles = files;
+    var current = driveFolderMap[driveCurrentFolderId];
+    var childFolders = current && current.children ? current.children : [];
+    driveCurrentFolderName = current ? current.name : driveCurrentFolderName;
+    driveRenderFiles(files, childFolders);
+    driveRenderBreadcrumb();
+  } catch (e) {
+    listEl.innerHTML = '<div class="drive-empty">加载失败</div>';
+  }
 }
 
 function formatEstimateTime(seconds) {
@@ -3457,57 +4370,415 @@ function formatEstimateTime(seconds) {
   return (m > 0 ? m + ' 分 ' : '') + (s > 0 ? s + ' 秒' : '');
 }
 
+function driveFileType(name, mime) {
+  var m = String(mime || '').toLowerCase();
+  var ext = String(name || '').split('.').pop().toLowerCase();
+  if (m.indexOf('image/') === 0 || /^(png|jpg|jpeg|gif|webp|svg|bmp|ico)$/.test(ext)) return 'image';
+  if (m === 'application/pdf' || ext === 'pdf') return 'pdf';
+  if (m.indexOf('text/') === 0 || /^(txt|md|markdown|log|csv|tsv|json|js|mjs|css|html|htm|xml|yml|yaml|ini|conf|py|sh|ts|tsx|jsx|c|cpp|h|java|go|rs|sql)$/.test(ext)) return 'text';
+  if (m.indexOf('audio/') === 0 || /^(mp3|flac|wav|ogg|m4a|aac|opus)$/.test(ext)) return 'audio';
+  if (m.indexOf('video/') === 0 || /^(mp4|webm|mov|mkv|avi)$/.test(ext)) return 'video';
+  if (/^(zip|rar|7z|gz|tar|bz2|xz)$/.test(ext)) return 'archive';
+  return 'other';
+}
+
+function driveFileIcon(type) {
+  return ({ image: '▦', pdf: '▤', text: '≡', audio: '♪', video: '▶', archive: '▩', other: '▪' })[type] || '▪';
+}
+
+/* ── 容量 ─────────────────────────────────────────────── */
+function driveFmtSize(bytes) {
+  var b = Number(bytes || 0);
+  if (!isFinite(b) || b <= 0) return '0 B';
+  if (b < 1024) return b + ' B';
+  if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+  if (b < 1024 * 1024 * 1024) return (b / 1024 / 1024).toFixed(1) + ' MB';
+  return (b / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+}
+
+async function loadDriveUsage() {
+  var box = document.getElementById('drive-usage-box');
+  if (!box) return;
+  try {
+    var res = await fetch('/api/drive/usage');
+    if (!res.ok) throw new Error('no usage api');
+    var u = await res.json();
+    var used = Number(u.used || 0);
+    var quota = Number(u.quota || 0);
+    var pct = Number(u.percent);
+    if (isNaN(pct) || !pct) pct = quota > 0 ? (used / quota) * 100 : 0;
+    pct = Math.max(0, Math.min(100, pct));
+    var text = document.getElementById('drive-usage-text');
+    var filesEl = document.getElementById('drive-usage-files');
+    var fill = document.getElementById('drive-usage-fill');
+    if (text) text.textContent = driveFmtSize(used) + ' / ' + driveFmtSize(quota) + '（' + pct.toFixed(1) + '%）';
+    if (filesEl) filesEl.textContent = (u.files || 0) + ' 文件 · ' + (u.folders || 0) + ' 文件夹';
+    if (fill) {
+      fill.style.width = pct + '%';
+      fill.className = 'drive-usage-fill' + (pct >= 90 ? ' err' : pct >= 75 ? ' warn' : '');
+    }
+    box.style.display = '';
+  } catch (e) {
+    box.style.display = 'none';
+  }
+}
+
+/* ── 搜索 ─────────────────────────────────────────────── */
+async function driveSearch() {
+  var input = document.getElementById('drive-search-input');
+  var q = input ? input.value.trim() : '';
+  if (!q) { toast('请输入搜索关键词', 'info'); return; }
+  driveSearchActive = true;
+  var listEl = document.getElementById('drive-file-list');
+  var note = document.getElementById('drive-search-note');
+  var clear = document.getElementById('drive-search-clear');
+  if (clear) clear.style.display = 'inline-flex';
+  if (listEl) listEl.innerHTML = '<div class="loading"><div class="spinner"></div><br>搜索中...</div>';
+  try {
+    var res = await fetch('/api/drive/search?q=' + encodeURIComponent(q));
+    if (res.ok) {
+      var data = await res.json();
+      if (note) { note.style.display = 'block'; note.textContent = '搜索「' + q + '」的结果'; }
+      renderDriveSearch(data, q);
+      return;
+    }
+    throw new Error('search api not ready');
+  } catch (e) {
+    // 降级：本地过滤（文件夹全量 + 当前目录文件）
+    var folders = driveFolderFlat.filter(function (f) { return String(f.name || '').toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+    var files = driveLoadedFiles.filter(function (f) { return String(f.original_name || '').toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+    if (note) { note.style.display = 'block'; note.textContent = '搜索「' + q + '」的结果（本地筛选：' + (folders.length + files.length) + ' 项）'; }
+    driveRenderFiles(files, folders);
+  }
+}
+
+function renderDriveSearch(data, q) {
+  var folders = [];
+  var files = [];
+  if (Array.isArray(data)) {
+    data.forEach(function (it) {
+      if (!it) return;
+      if (it.original_name != null) files.push(it);
+      else if (it.name != null) folders.push(it);
+    });
+  } else if (data && typeof data === 'object') {
+    folders = Array.isArray(data.folders) ? data.folders : [];
+    files = Array.isArray(data.files) ? data.files : [];
+  }
+  var listEl = document.getElementById('drive-file-list');
+  if (!listEl) return;
+  var admin = driveIsAdmin();
+  var html = '';
+  if (folders.length) {
+    html += '<div class="drive-section-title">文件夹（' + folders.length + '）</div>';
+    html += folders.map(function (f) {
+      var nameEsc = escHtml(f.name).replace(/'/g, "\\'");
+      return '<div class="drive-file-row drive-folder-row">' +
+        '<span class="name" onclick="driveSelectFolder(' + f.id + ',\'' + nameEsc + '\')"><span class="drive-file-icon">▣</span><span class="fname">' + escHtml(f.name) + '</span></span>' +
+        '<span class="meta">文件夹</span><span class="meta upload-time">—</span><span class="meta">—</span><span class="meta est-time">—</span>' +
+        '<div class="drive-actions-cell"><button type="button" onclick="event.stopPropagation();driveSelectFolder(' + f.id + ',\'' + nameEsc + '\')">打开</button></div></div>';
+    }).join('');
+  }
+  if (files.length) {
+    html += '<div class="drive-section-title">文件（' + files.length + '）</div>';
+    html += files.map(function (f) {
+      var t = driveFileType(f.original_name, f.mime);
+      var nameEsc = escHtml(f.original_name).replace(/'/g, "\\'");
+      var actions = '<button type="button" onclick="event.stopPropagation();drivePreview(' + f.id + ',\'' + nameEsc + '\',\'' + escHtml(f.mime || '') + '\')">预览</button>' +
+        '<a class="btn-download" href="/api/drive/files/' + f.id + '/download" download>下载</a>';
+      if (admin) actions += '<button type="button" onclick="event.stopPropagation();driveOpenMove(\'file\',' + f.id + ',\'' + nameEsc + '\')">移动</button>' +
+        '<button type="button" onclick="event.stopPropagation();driveDeleteFile(event,' + f.id + ')">删除</button>';
+      return '<div class="drive-file-row">' +
+        '<span class="name" onclick="drivePreview(' + f.id + ',\'' + nameEsc + '\',\'' + escHtml(f.mime || '') + '\')"><span class="drive-file-icon">' + driveFileIcon(t) + '</span><span class="fname">' + escHtml(f.original_name) + '</span></span>' +
+        '<span class="meta">' + formatSize(f.file_size) + '</span><span class="meta upload-time">' + (f.uploaded_at ? formatDate(f.uploaded_at) : '—') + '</span><span class="meta">' + (f.download_count || 0) + ' 次</span><span class="meta est-time">' + formatEstimateTime(f.estimated_seconds) + '</span>' +
+        '<div class="drive-actions-cell">' + actions + '</div></div>';
+    }).join('');
+  }
+  if (!html) html = '<div class="drive-empty">没有找到匹配「' + escHtml(q) + '」的内容</div>';
+  listEl.innerHTML = html;
+}
+
+function driveClearSearch() {
+  driveSearchActive = false;
+  var input = document.getElementById('drive-search-input');
+  if (input) input.value = '';
+  var note = document.getElementById('drive-search-note');
+  if (note) note.style.display = 'none';
+  var clear = document.getElementById('drive-search-clear');
+  if (clear) clear.style.display = 'none';
+  loadDriveFiles(driveCurrentFolderId);
+}
+
+/* ── 新建 / 改名 / 移动 / 删除 ────────────────────────── */
 function driveCreateFolder() {
+  if (!driveIsAdmin()) return;
   var name = prompt('新建文件夹名称');
   if (!name || !name.trim()) return;
-  var parentId = driveCurrentFolderId;
   fetch('/api/drive/folders', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ parent_id: parentId, name: name.trim() })
-  }).then(function (r) { return r.json(); }).then(function (data) {
-    if (data.message) { toast('已创建', 'success'); loadDriveFolders(); }
-    else toast(data.error || '创建失败', 'error');
-  }).catch(function () { toast('创建失败', 'error'); });
+    body: JSON.stringify({ parent_id: driveCurrentFolderId, name: name.trim() })
+  }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+    .then(function (r) {
+      if (r.ok) { toast('文件夹已创建', 'success'); refreshDrive(); }
+      else toast(r.data.error || '创建失败', 'error');
+    }).catch(function () { toast('创建失败', 'error'); });
 }
 
-function driveUploadFiles(e) {
-  var files = e.target.files;
-  if (!files || !files.length) return;
-  var folderId = driveCurrentFolderId;
-  var idx = 0;
-  function next() {
-    if (idx >= files.length) { toast('全部上传完成', 'success'); loadDriveFiles(folderId); e.target.value = ''; return; }
-    var form = new FormData();
-    form.append('file', files[idx]);
-    form.append('folder_id', folderId);
-    fetch('/api/drive/files', { method: 'POST', body: form })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (data.message) { idx++; next(); }
-        else toast(data.error || '上传失败', 'error');
-      })
-      .catch(function () { toast('上传失败', 'error'); });
+async function driveRenameFolder(id, oldName) {
+  if (!driveIsAdmin()) return;
+  var name = prompt('重命名文件夹', oldName || '');
+  if (!name || !name.trim() || name.trim() === oldName) return;
+  var body = JSON.stringify({ name: name.trim() });
+  var headers = { 'Content-Type': 'application/json' };
+  var res = await fetch('/api/drive/folders/' + id, { method: 'PUT', headers: headers, body: body });
+  if (res.status === 404 || res.status === 405) {
+    // 旧后端降级：PATCH 改名
+    res = await fetch('/api/drive/folders/' + id, { method: 'PATCH', headers: headers, body: body });
   }
-  next();
+  var data = await res.json().catch(function () { return {}; });
+  if (res.ok) { toast('已重命名', 'success'); refreshDrive(); }
+  else toast(data.error || '重命名失败', 'error');
+}
+
+async function driveRenameFile(id, oldName) {
+  if (!driveIsAdmin()) return;
+  var name = prompt('重命名文件', oldName || '');
+  if (!name || !name.trim() || name.trim() === oldName) return;
+  var res = await fetch('/api/drive/files/' + id, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ original_name: name.trim() })
+  });
+  var data = await res.json().catch(function () { return {}; });
+  if (res.ok) { toast('已重命名', 'success'); refreshDrive(); }
+  else toast(data.error || '重命名失败（后端可能尚未支持）', 'error');
+}
+
+function driveFolderLabel(id) {
+  var node = driveFolderMap[id];
+  if (!node) return '根目录';
+  var names = [];
+  var guard = 0;
+  while (node && guard++ < 60) {
+    names.unshift(node.name);
+    if (node.parent_id == null || node.parent_id === node.id) break;
+    node = driveFolderMap[node.parent_id];
+  }
+  return names.join(' / ') || '根目录';
+}
+
+function driveIsSelfOrDescendant(candidateId, id) {
+  var node = driveFolderMap[candidateId];
+  var guard = 0;
+  while (node && guard++ < 60) {
+    if (node.id === id) return true;
+    if (node.parent_id == null || node.parent_id === node.id) return false;
+    node = driveFolderMap[node.parent_id];
+  }
+  return false;
+}
+
+function driveOpenMove(kind, id, name) {
+  if (!driveIsAdmin()) return;
+  driveMoveState = { kind: kind, id: id, name: name };
+  var title = document.getElementById('drive-move-title');
+  var sel = document.getElementById('drive-move-select');
+  if (title) title.textContent = '移动「' + (name || '') + '」到';
+  if (sel) {
+    var opts = ['<option value="' + driveRootId() + '">根目录</option>'];
+    driveFolderFlat.forEach(function (f) {
+      if (kind === 'folder' && driveIsSelfOrDescendant(f.id, id)) return;
+      var depth = 0;
+      var p = f.parent_id;
+      var guard = 0;
+      while (p != null && driveFolderMap[p] && guard++ < 60) { depth++; p = driveFolderMap[p].parent_id; }
+      var pad = new Array(depth + 1).join('　');
+      opts.push('<option value="' + f.id + '">' + pad + escHtml(driveFolderLabel(f.id)) + '</option>');
+    });
+    sel.innerHTML = opts.join('');
+    if (kind === 'file') {
+      var cur = driveLoadedFiles.filter(function (f) { return f.id === id; })[0];
+      if (cur && cur.folder_id != null) sel.value = String(cur.folder_id);
+    }
+  }
+  document.getElementById('drive-move-modal').classList.add('open');
+}
+
+function driveCloseMove() {
+  driveMoveState = null;
+  document.getElementById('drive-move-modal').classList.remove('open');
+}
+
+async function driveConfirmMove() {
+  var st = driveMoveState;
+  var sel = document.getElementById('drive-move-select');
+  if (!st || !sel) return;
+  var target = parseInt(sel.value, 10);
+  if (isNaN(target)) return;
+  var url = st.kind === 'folder' ? '/api/drive/folders/' + st.id : '/api/drive/files/' + st.id;
+  var body = st.kind === 'folder' ? { parent_id: target } : { folder_id: target };
+  var res = await fetch(url, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if ((res.status === 404 || res.status === 405) && st.kind === 'folder') {
+    res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  }
+  var data = await res.json().catch(function () { return {}; });
+  if (res.ok) { toast('已移动', 'success'); driveCloseMove(); refreshDrive(); }
+  else toast(data.error || '移动失败（后端可能尚未支持）', 'error');
 }
 
 async function driveDeleteFile(e, id) {
-  e.preventDefault(); e.stopPropagation();
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  if (!driveIsAdmin()) return;
   if (!confirm('确定删除该文件？')) return;
   var res = await fetch('/api/drive/files/' + id, { method: 'DELETE' });
-  var data = await res.json();
-  if (res.ok) { toast('已删除', 'info'); loadDriveFiles(driveCurrentFolderId); }
+  var data = await res.json().catch(function () { return {}; });
+  if (res.ok) { toast('已删除', 'info'); refreshDrive(); }
   else toast(data.error || '删除失败', 'error');
 }
 
 async function driveDeleteFolder(id) {
-  if (id === 1) return toast('不能删除根目录', 'error');
+  if (!driveIsAdmin()) return;
+  if (id === 1) { toast('不能删除根目录', 'error'); return; }
   if (!confirm('删除文件夹将同时删除其内所有文件，确定？')) return;
   var res = await fetch('/api/drive/folders/' + id, { method: 'DELETE' });
-  var data = await res.json();
-  if (res.ok) { toast('已删除', 'info'); loadDriveFolders(); if (driveCurrentFolderId === id) { driveCurrentFolderId = 1; driveCurrentFolderName = '根目录'; loadDriveFiles(1); } }
-  else toast(data.error || '删除失败', 'error');
+  var data = await res.json().catch(function () { return {}; });
+  if (res.ok) {
+    toast('已删除', 'info');
+    if (driveIsSelfOrDescendant(driveCurrentFolderId, id)) driveCurrentFolderId = driveRootId();
+    refreshDrive();
+  } else toast(data.error || '删除失败', 'error');
+}
+
+function refreshDrive() {
+  loadDriveUsage();
+  loadDriveTree().then(function () {
+    if (!driveFolderMap[driveCurrentFolderId]) driveCurrentFolderId = driveRootId();
+    loadDriveFiles(driveCurrentFolderId);
+  });
+}
+
+/* ── 上传（多文件 + 进度） ───────────────────────────── */
+function driveUploadFiles(e) {
+  if (!driveIsAdmin()) return;
+  var input = e && e.target;
+  var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+  if (!files.length) return;
+  var folderId = driveCurrentFolderId;
+  var total = files.reduce(function (s, f) { return s + (f.size || 0); }, 0);
+  var doneBytes = 0;
+  var idx = 0;
+  var failed = [];
+  var prog = document.getElementById('drive-upload-progress');
+  var title = document.getElementById('drive-upload-title');
+  var fill = document.getElementById('drive-upload-fill');
+  var status = document.getElementById('drive-upload-status');
+  if (prog) prog.style.display = 'block';
+
+  function paint(currentLoaded) {
+    var loaded = doneBytes + (currentLoaded || 0);
+    var pct = total > 0 ? Math.min(100, (loaded / total) * 100) : 0;
+    if (fill) fill.style.width = pct.toFixed(1) + '%';
+    if (status) status.textContent = driveFmtSize(loaded) + ' / ' + driveFmtSize(total) + ' · ' + pct.toFixed(0) + '%' +
+      (failed.length ? ' · 失败 ' + failed.length : '');
+  }
+
+  function next() {
+    if (idx >= files.length) {
+      if (title) title.textContent = failed.length ? '上传完成（部分失败）' : '上传完成';
+      paint(0);
+      if (input) input.value = '';
+      loadDriveUsage();
+      loadDriveTree().then(function () { loadDriveFiles(folderId); });
+      setTimeout(function () { if (prog) prog.style.display = 'none'; }, 2500);
+      if (failed.length) toast(failed.length + ' 个文件上传失败', 'error');
+      else toast('全部上传完成', 'success');
+      return;
+    }
+    var file = files[idx];
+    if (title) title.textContent = '上传中 ' + (idx + 1) + '/' + files.length + ' · ' + file.name;
+    paint(0);
+    driveUploadOne(file, folderId, function (loaded) { paint(loaded); }, function (ok, msg) {
+      if (ok) doneBytes += file.size || 0;
+      else failed.push(file.name + (msg ? '：' + msg : ''));
+      idx++;
+      paint(0);
+      next();
+    });
+  }
+  next();
+}
+
+function driveUploadOne(file, folderId, onProgress, cb) {
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/api/drive/files', true);
+  xhr.withCredentials = true;
+  xhr.upload.onprogress = function (ev) { if (ev.lengthComputable) onProgress(ev.loaded); };
+  xhr.onload = function () {
+    var data = {};
+    try { data = JSON.parse(xhr.responseText || '{}'); } catch (err) {}
+    if (xhr.status >= 200 && xhr.status < 300) return cb(true);
+    var msg = data.error || ('HTTP ' + xhr.status);
+    if (xhr.status === 413) msg = '超出容量限制';
+    cb(false, msg);
+  };
+  xhr.onerror = function () { cb(false, '网络错误'); };
+  var form = new FormData();
+  form.append('file', file);
+  form.append('folder_id', folderId);
+  xhr.send(form);
+}
+
+/* ── 预览 ─────────────────────────────────────────────── */
+function drivePreview(id, name, mime) {
+  var type = driveFileType(name, mime);
+  var title = document.getElementById('drive-preview-title');
+  var body = document.getElementById('drive-preview-body');
+  if (!body) return;
+  var base = '/api/drive/files/' + id;
+  var dl = '<div style="padding:6px 10px;border-top:1px solid var(--line-2);text-align:right;flex:none;width:100%">' +
+    '<a class="btn-download" href="' + base + '/download" download>下载原文件</a></div>';
+  if (title) title.textContent = name || '预览';
+  if (type === 'image') {
+    body.innerHTML = '<img alt="' + escHtml(name) + '" src="' + base + '/preview" ' +
+      'onerror="this.onerror=null;this.src=\'' + base + '/download\'">' + dl;
+  } else if (type === 'pdf') {
+    body.innerHTML = '<iframe src="' + base + '/preview" title="' + escHtml(name) + '"></iframe>' + dl;
+  } else if (type === 'audio') {
+    body.innerHTML = '<div style="padding:24px;width:100%;text-align:center"><audio controls style="width:90%" src="' + base + '/preview"></audio></div>' + dl;
+  } else if (type === 'video') {
+    body.innerHTML = '<video controls style="max-width:96%;max-height:100%" src="' + base + '/preview"></video>' + dl;
+  } else if (type === 'text') {
+    body.innerHTML = '<pre>加载中…</pre>' + dl;
+    fetch(base + '/preview').then(function (r) {
+      if (!r.ok) throw new Error('preview failed');
+      return r.text();
+    }).then(function (txt) {
+      body.querySelector('pre').textContent = txt;
+    }).catch(function () {
+      return fetch(base + '/download').then(function (r) {
+        if (!r.ok) throw new Error('download failed');
+        return r.text();
+      }).then(function (txt) {
+        body.querySelector('pre').textContent = txt;
+      }).catch(function () {
+        body.querySelector('pre').textContent = '无法预览该文件，请下载后查看。';
+      });
+    });
+  } else {
+    body.innerHTML = '<div class="drive-empty">该类型暂不支持在线预览，请下载后查看。</div>' + dl;
+  }
+  document.getElementById('drive-preview-modal').classList.add('open');
+}
+
+function driveClosePreview() {
+  var body = document.getElementById('drive-preview-body');
+  document.getElementById('drive-preview-modal').classList.remove('open');
+  if (body) body.innerHTML = '';
 }
 
 // ═══════════════════════════════════════════
