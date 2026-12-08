@@ -62,6 +62,7 @@ app.use('/api/tools', require('./routes/tools'));
 app.use('/api/drive', require('./routes/drive'));
 app.use('/api/admin/cv', require('./routes/cv'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/visits', require('./routes/visits'));
 
 // 打包版本号（部署到服务器后可复制核对）
 const pkg = require('../package.json');

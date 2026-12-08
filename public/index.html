@@ -3746,6 +3746,100 @@ button,.drive-actions-cell button,.btn{-webkit-appearance:none !important;appear
 .cal-d.today{box-shadow:inset 0 0 0 40px #3a2029 !important;border-color:#d2738a !important;color:#e2d3ab !important}
 .cal-d.has{border-color:rgba(210,115,138,.4) !important}
 /* end calendar */
+
+/* ── v6 修正：去掉假浏览器外壳，恢复可读性 ── */
+.ie-titlebar, .ie-menubar, .ie-addrbar, .ie-statusbar,
+.ie-toolbar .tb-group, .ie-toolbar .tb-sep,
+.win .win-ctrl, .win-title .win-ctrl { display: none !important; }
+
+body { --tx: #ece3d2; --tx2: #bdb19c; --tx3: #938877; font-size: 15px; }
+
+.ie-toolbar {
+  background: transparent; border: 0; border-bottom: 1px solid rgba(225,215,196,.14);
+  padding: 10px 0 8px; display: flex; align-items: center; gap: 0;
+}
+.ie-toolbar .nav-links { display: flex; flex-wrap: wrap; gap: 2px; }
+.ie-toolbar .nav-links .nav-link {
+  height: 28px; padding: 0 13px; font-size: 13.5px; letter-spacing: .2em;
+  color: var(--tx2); background: transparent; border: 0; box-shadow: none;
+}
+.ie-toolbar .nav-links .nav-link:hover { color: #f4ecdc; background: transparent; }
+.ie-toolbar .nav-links .nav-link.active {
+  color: #f0e5cf; background: transparent; box-shadow: inset 0 -1px 0 #d2738a;
+}
+.ie-toolbar .tb-btn {
+  background: transparent; border: 0; box-shadow: none; color: var(--tx2);
+  font-size: 12.5px; letter-spacing: .16em; padding: 0 10px; height: 28px;
+}
+.ie-toolbar .tb-btn:hover { color: #f4ecdc; background: transparent; }
+.ie-toolbar .user-box { gap: 8px; }
+
+.page { padding: 30px 0 40px; }
+.win { border: 1px solid rgba(225,215,196,.16); background: rgba(18,16,18,.55); }
+.win-title {
+  font-size: 13.5px; letter-spacing: .26em; padding: 10px 14px;
+  color: #e3d8c2; border-bottom: 1px solid rgba(225,215,196,.12);
+}
+.win-body { font-size: 14.5px; line-height: 1.85; letter-spacing: .02em; color: var(--tx); }
+.win-body .meta, .win-body .muted { font-size: 12.5px; letter-spacing: .06em; }
+
+.diary-item-body { font-size: 16px; line-height: 1.95; letter-spacing: 0; text-align: left; }
+.diary-item-body p { margin: 0 0 1em; }
+.diary-row { font-size: 13.5px; letter-spacing: .1em; }
+
+.page-title { font-size: 22px; letter-spacing: .3em; margin-bottom: 6px; }
+.section-h { font-size: 13px; letter-spacing: .3em; color: var(--tx2); }
+
+.desk-icon .di-label { font-size: 12.5px; letter-spacing: .12em; }
+.bbs-table td, .bbs-table th { font-size: 13px; letter-spacing: .06em; }
+
+@media (max-width: 720px) {
+  .ie-toolbar { padding: 8px 0 6px; flex-wrap: wrap; }
+  .ie-toolbar .nav-links .nav-link { padding: 0 9px; font-size: 12.5px; letter-spacing: .12em; }
+  .win-title { font-size: 12.5px; }
+  .win-body, .diary-item-body { font-size: 15px; }
+}
+
+/* ── v6c 宽屏自适应：别再锁死 960 ── */
+#app {
+  width: clamp(720px, 92vw, 1420px) !important;
+  max-width: none !important;
+  border: 1px solid rgba(225,215,196,.16) !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 24px 80px rgba(0,0,0,.55) !important;
+  padding: 0 !important;
+  background: rgba(10,9,11,.92) !important;
+}
+.page { padding: 34px 44px 44px !important; }
+.home-cols { grid-template-columns: minmax(0,1.9fr) minmax(280px,1fr) !important; gap: 22px !important; }
+.win-body { font-size: 15px; }
+.site-footer { font-size: 12px !important; letter-spacing: .14em; }
+
+@media (min-width: 1280px) {
+  .page { padding: 40px 64px 52px !important; }
+  .win-body { font-size: 15.5px; }
+  .diary-item-body { font-size: 17px; }
+  .page-title { font-size: 26px; }
+}
+@media (max-width: 900px) {
+  #app { width: 95vw !important; }
+  .page { padding: 22px 18px 30px !important; }
+  .home-cols { grid-template-columns: 1fr !important; gap: 14px !important; }
+}
+
+/* v6d 导航去按钮化 + 首访显示修正 */
+.ie-toolbar .nav-links .nav-link {
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+}
+.ie-toolbar .nav-links .nav-link.active {
+  background: transparent !important; box-shadow: inset 0 -1px 0 #d2738a !important;
+}
+.ie-toolbar .nav-links .nav-link:hover { background: transparent !important; }
+
+/* v6e 首页图标区铺满 */
+@media (min-width: 641px) {
+  .desk-icons, .desk-grid { grid-template-columns: repeat(6, 1fr) !important; gap: 6px !important; }
+  .desk-icons .desk-icon, .desk-grid .desk-icon { width: auto !important; height: 96px !important; min-width: 0 !important; }
+}
 </style>
 </head>
 <body>
@@ -6482,46 +6576,35 @@ function deskGoAbout() {
   if (el) el.scrollIntoView({ block: 'center' });
 }
 
-// 访客计数器：只用 localStorage，不发请求
+// 访客计数器：数据来自 /api/visits（同 IP 每天只记一次，过滤爬虫）
 (function initVisitCounter() {
-  var BASE = 138047;
-  var KEY_TOTAL = 'linwe_visits_total';
-  var KEY_DAY = 'linwe_visit_day';
-  var KEY_TODAY = 'linwe_visits_today';
-  var now = new Date();
-  var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-  var total = 0, day = '', todayCount = 0;
-  try {
-    total = parseInt(localStorage.getItem(KEY_TOTAL) || '0', 10) || 0;
-    day = localStorage.getItem(KEY_DAY) || '';
-    todayCount = parseInt(localStorage.getItem(KEY_TODAY) || '0', 10) || 0;
-    if (day !== today) { day = today; todayCount = 0; }
-    if (!sessionStorage.getItem('linwe_session_seen')) {
-      total += 1;
-      todayCount += 1;
-      sessionStorage.setItem('linwe_session_seen', '1');
+  function pad6(n) { return ('000000' + String(n)).slice(-6); }
+  function paint(total, today, you) {
+    var digits = pad6(total);
+    var box = document.getElementById('visit-counter');
+    if (box) {
+      var cells = box.querySelectorAll('.cnt-digit');
+      for (var i = 0; i < cells.length && i < digits.length; i++) cells[i].textContent = digits.charAt(i);
     }
-    localStorage.setItem(KEY_TOTAL, String(total));
-    localStorage.setItem(KEY_DAY, day);
-    localStorage.setItem(KEY_TODAY, String(todayCount));
-  } catch (e) {
-    total = 1; todayCount = 1;
+    var elToday = document.getElementById('visit-today');
+    if (elToday) elToday.textContent = String(today);
+    var elTotal = document.getElementById('visit-total');
+    if (elTotal) elTotal.textContent = String(total);
+    var elYou = document.getElementById('visit-you');
+    if (elYou) elYou.textContent = you > 0 ? String(you) : '—';
+    var sb = document.getElementById('sb-visits');
+    if (sb) sb.textContent = digits;
   }
-  var shown = BASE + total;
-  var digits = String(shown).padStart(6, '0');
-  var box = document.getElementById('visit-counter');
-  if (box) {
-    var cells = box.querySelectorAll('.cnt-digit');
-    for (var i = 0; i < cells.length && i < digits.length; i++) cells[i].textContent = digits.charAt(i);
+  function load() {
+    fetch('/api/visits', { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && typeof d.total === 'number') paint(d.total, d.today || 0, d.you || 0);
+      })
+      .catch(function () {});
   }
-  var elToday = document.getElementById('visit-today');
-  if (elToday) elToday.textContent = todayCount;
-  var elTotal = document.getElementById('visit-total');
-  if (elTotal) elTotal.textContent = String(shown);
-  var elYou = document.getElementById('visit-you');
-  if (elYou) elYou.textContent = String(shown);
-  var sb = document.getElementById('sb-visits');
-  if (sb) sb.textContent = digits;
+  load();
+  window.refreshVisits = load;
 })();
 
 // 暗门：键盘依次输入 p l a y（1.2s 内，非输入焦点）+ 页脚最右 88×31 徽章
